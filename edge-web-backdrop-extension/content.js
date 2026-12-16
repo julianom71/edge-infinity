@@ -602,7 +602,7 @@
   function gmailHeaderIcon(target) {
     try {
       if (!target || !target.closest || !target.closest('header, .bAw')) return null;
-      if (target.closest('form[role="search"], form#aso_search_form_anchor')) return null;
+      if (target.closest('form[role="search"], form#aso_search_form_anchor, .T-I, .z0, [gh="cm"]')) return null;
       const hit = target.closest('a, button, [role="button"], [role="link"]') || target;
       let icon = target.matches && target.matches('svg, img') ? target : null;
       if (!icon && target.closest('svg')) icon = target.closest('svg');

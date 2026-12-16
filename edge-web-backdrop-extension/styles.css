@@ -1,5 +1,5 @@
 /* ============================================================================
- * Edge Infinity v1.0.3 — Universal OLED, Acrylic & Hover 360° Galaxy Orbit
+ * Edge Infinity v1.0.4 — Universal OLED, Acrylic & Hover 360° Galaxy Orbit
  * Author: Juliano Mendonça
  * ============================================================================ */
 
@@ -2281,18 +2281,34 @@ html[data-edge-web-backdrop] [data-edge-gmail-ring="1"] {
   z-index: 2147483647;
   pointer-events: none;
   box-sizing: border-box;
-  border: 1px solid transparent;
   border-radius: 50%;
-  background:
-    linear-gradient(#000000, #000000) padding-box,
-    linear-gradient(135deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box;
-  box-shadow: 0 0 9px rgba(0, 229, 255, 0.25);
-  opacity: 0.96;
+  background: transparent !important;
 }
 
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-gmail-ring="1"] {
-  background:
-    linear-gradient(#000000, #000000) padding-box,
-    conic-gradient(from var(--edge-angle), #0a0616 0deg, #1d113d 65deg, #4d7cfe 135deg, #00e5ff 185deg, #b845ff 238deg, #ff2e93 290deg, #1d113d 338deg, #0a0616 360deg) border-box;
+/* Glow (outside only: an outer box-shadow never paints inside the box, so the icon stays fully visible) */
+html[data-edge-web-backdrop] [data-edge-gmail-ring="1"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 9px rgba(0, 229, 255, 0.25);
+}
+
+/* 1px gradient ring with a fully transparent center (mask keeps only the border band) */
+html[data-edge-web-backdrop] [data-edge-gmail-ring="1"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1px;
+  background: linear-gradient(135deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-gmail-ring="1"]::after {
+  background: conic-gradient(from var(--edge-angle), #0a0616 0deg, #1d113d 65deg, #4d7cfe 135deg, #00e5ff 185deg, #b845ff 238deg, #ff2e93 290deg, #1d113d 338deg, #0a0616 360deg);
   animation: edgeGalaxyOrbit 2.0s linear infinite;
 }
