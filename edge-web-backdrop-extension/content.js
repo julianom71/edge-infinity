@@ -580,25 +580,40 @@
     trackedShadows.clear();
   }
 
-  // True when the pointer is over a Gmail header icon whose tagged ring wrapper is missing or no longer
-  // centered on the icon (layout shifted after tagging).
-  let lastGmailRetag = 0;
-  function gmailRingMisaligned(target) {
+  // ---- Gmail header icon ring: floating overlay centered on the hovered icon ----
+  let ringEl = null;
+  function hideGmailRing() {
+    if (ringEl) ringEl.style.display = 'none';
+  }
+  function showGmailRing(icon) {
+    const r = icon.getBoundingClientRect();
+    const size = Math.max(36, Math.round(Math.max(r.width, r.height) + 16));
+    if (!ringEl || !ringEl.isConnected) {
+      ringEl = document.createElement('div');
+      ringEl.setAttribute('data-edge-gmail-ring', '1');
+      (document.documentElement || document.body).appendChild(ringEl);
+    }
+    ringEl.style.width = size + 'px';
+    ringEl.style.height = size + 'px';
+    ringEl.style.left = Math.round(r.left + r.width / 2 - size / 2) + 'px';
+    ringEl.style.top = Math.round(r.top + r.height / 2 - size / 2) + 'px';
+    ringEl.style.display = 'block';
+  }
+  function gmailHeaderIcon(target) {
     try {
-      const icon = target.closest && target.closest('header svg, header img, .bAw svg, .bAw img');
-      const el = icon || (target.querySelector && target.querySelector('svg, img'));
-      if (!el || !el.closest('header, .bAw')) return false;
-      const ir = el.getBoundingClientRect();
-      if (ir.width < 12 || ir.width > 36 || ir.height < 12 || ir.height > 36) return false;
-      const ring = el.closest(`[${GMAIL_ICON_ATTR}]`);
-      if (!ring) return true;
-      const r = ring.getBoundingClientRect();
-      return (
-        Math.abs(r.left + r.width / 2 - (ir.left + ir.width / 2)) > 3 ||
-        Math.abs(r.top + r.height / 2 - (ir.top + ir.height / 2)) > 3
-      );
+      if (!target || !target.closest || !target.closest('header, .bAw')) return null;
+      if (target.closest('form[role="search"], form#aso_search_form_anchor')) return null;
+      const hit = target.closest('a, button, [role="button"], [role="link"]') || target;
+      let icon = target.matches && target.matches('svg, img') ? target : null;
+      if (!icon && target.closest('svg')) icon = target.closest('svg');
+      if (!icon && hit.querySelector) icon = hit.querySelector('svg, img');
+      if (!icon) return null;
+      if (icon.tagName.toLowerCase() === 'img' && /googleusercontent|logo/i.test(icon.getAttribute('src') || '')) return null;
+      const ir = icon.getBoundingClientRect();
+      if (ir.width < 12 || ir.width > 36 || ir.height < 12 || ir.height > 36) return null;
+      return icon;
     } catch (e) {
-      return false;
+      return null;
     }
   }
 
@@ -629,6 +644,7 @@
       setTimeout(runScan, 1500);
     } else {
       root.removeAttribute(ATTR);
+      hideGmailRing();
       clearTags();
     }
   }
@@ -727,9 +743,10 @@
   }
 
   if (IS_GMAIL) {
-    window.addEventListener('resize', () => {
-      if (currentMode === 'oled' || currentMode === 'acrylic') scheduleScan(200);
-    });
+    window.addEventListener('resize', hideGmailRing);
+    window.addEventListener('blur', hideGmailRing);
+    document.addEventListener('pointerleave', hideGmailRing, true);
+    document.documentElement.addEventListener('mouseleave', hideGmailRing);
   }
 
   const observer = new MutationObserver(() => {
@@ -746,9 +763,10 @@
       if (currentMode !== 'oled' && currentMode !== 'acrylic') return;
       const target = e.target;
       if (!target || target.nodeType !== 1) return;
-      if (IS_GMAIL && Date.now() - lastGmailRetag > 1500 && gmailRingMisaligned(target)) {
-        lastGmailRetag = Date.now();
-        scheduleScan(0);
+      if (IS_GMAIL) {
+        const gIcon = gmailHeaderIcon(target);
+        if (gIcon) showGmailRing(gIcon);
+        else hideGmailRing();
       }
       const btn = target.closest('button, [role="button"], a[role="button"], yt-icon-button, tp-yt-paper-icon-button');
       if (btn) inspectInteractiveEl(btn);
