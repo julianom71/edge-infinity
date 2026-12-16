@@ -984,6 +984,58 @@ html[data-edge-web-backdrop="oled"] ytmusic-detail-header-renderer yt-icon-butto
   box-sizing: border-box !important;
 }
 
+/* YouTube Music carousel shelf arrow buttons (< and >) — strictly scoped, Pure OLED + circular Galaxy Orbit on enabled hover */
+html[data-edge-web-backdrop="oled"] ytmusic-carousel .previous-items-button,
+html[data-edge-web-backdrop="oled"] ytmusic-carousel .next-items-button,
+html[data-edge-web-backdrop="oled"] ytmusic-carousel-shelf-basic-header-renderer yt-icon-button,
+html[data-edge-web-backdrop="oled"] ytmusic-carousel-shelf-basic-header-renderer .yt-spec-button-shape-next--icon-only-default {
+  background: #050508 !important;
+  background-color: #050508 !important;
+  border: 1px solid #1e1e28 !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop] ytmusic-carousel .previous-items-button button#button,
+html[data-edge-web-backdrop] ytmusic-carousel .previous-items-button button#button:hover,
+html[data-edge-web-backdrop] ytmusic-carousel .next-items-button button#button,
+html[data-edge-web-backdrop] ytmusic-carousel .next-items-button button#button:hover,
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-basic-header-renderer yt-icon-button button#button,
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-basic-header-renderer yt-icon-button button#button:hover,
+html[data-edge-web-backdrop] ytmusic-carousel .previous-items-button yt-interaction,
+html[data-edge-web-backdrop] ytmusic-carousel .next-items-button yt-interaction,
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-basic-header-renderer yt-interaction,
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-basic-header-renderer .yt-spec-touch-feedback-shape__fill {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+html[data-edge-web-backdrop] ytmusic-carousel .previous-items-button:not([disabled]):not([aria-disabled="true"]):hover,
+html[data-edge-web-backdrop] ytmusic-carousel .next-items-button:not([disabled]):not([aria-disabled="true"]):hover,
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-basic-header-renderer yt-icon-button:not([disabled]):not([aria-disabled="true"]):hover,
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-basic-header-renderer .yt-spec-button-shape-next--icon-only-default:not([disabled]):not([aria-disabled="true"]):hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(135deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 9px rgba(0, 229, 255, 0.25) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-carousel .previous-items-button:not([disabled]):not([aria-disabled="true"]):hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-carousel .next-items-button:not([disabled]):not([aria-disabled="true"]):hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-carousel-shelf-basic-header-renderer yt-icon-button:not([disabled]):not([aria-disabled="true"]):hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-carousel-shelf-basic-header-renderer .yt-spec-button-shape-next--icon-only-default:not([disabled]):not([aria-disabled="true"]):hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    conic-gradient(from var(--edge-angle), #0a0616 0deg, #1d113d 65deg, #4d7cfe 135deg, #00e5ff 185deg, #b845ff 238deg, #ff2e93 290deg, #1d113d 338deg, #0a0616 360deg) border-box !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 11px rgba(0, 229, 255, 0.28) !important;
+  animation: edgeGalaxyOrbit 2.0s linear infinite !important;
+}
+
 /* Strictly scoped inner button reset ONLY for YouTube Music album/player/toggle circles & YouTube Live Chat/Hamburger — NEVER overrides Notification Bell or other topbar buttons! */
 html[data-edge-web-backdrop] ytmusic-responsive-header-renderer yt-icon-button button#button,
 html[data-edge-web-backdrop] ytmusic-responsive-header-renderer yt-icon-button button#button:hover,
