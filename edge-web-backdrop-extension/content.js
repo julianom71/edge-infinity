@@ -15,6 +15,19 @@
   const GMAIL_ICON_ATTR = 'data-edge-gmail-icon';
   const UNIV_INPUT_ATTR = 'data-edge-infinity-input';
   const UNIV_HOVER_ATTR = 'data-edge-infinity-hover';
+  const NO_FX_ATTR = 'data-edge-no-fx';
+  const SKIP_SQUARE_ATTR = 'data-edge-skip-square';
+  const ROUND_TARGET_ATTR = 'data-edge-round-target';
+
+  const MEDIA_FX_SKIP =
+    '.html5-video-player, ytmusic-item-thumbnail-overlay-renderer, ytmusic-play-button-renderer, ' +
+    'ytmusic-player-bar, ytmusic-thumbnail-renderer, ytmusic-two-row-item-renderer .image-wrapper, ' +
+    'ytmusic-two-row-item-renderer .menu, ytmusic-two-row-item-renderer .thumbnail-overlay, ' +
+    'ytmusic-responsive-list-item-renderer .thumbnail-overlay, ' +
+    'ytmusic-player-page #song-image, ytd-thumbnail, yt-thumbnail-view-model, #hover-overlays, ' +
+    '.vjs-control-bar, .plyr__controls, ' +
+    '[class*="thumbnail-overlay" i], [class*="cover-overlay" i], [class*="play-button" i], ' +
+    '[class*="media-control" i], [class*="player-control" i]';
 
   const HOST = (location.hostname || '').toLowerCase();
   const PATH = (location.pathname || '').toLowerCase();
@@ -81,6 +94,61 @@
     const hi = Math.max(c.r, c.g, c.b);
     const lo = Math.min(c.r, c.g, c.b);
     return lo >= 205 && (hi - lo) <= 26;
+  }
+
+  function isRoundedRadius(cs, rect) {
+    if (!cs || !rect) return false;
+    const raw = cs.borderTopLeftRadius || '';
+    if (raw.includes('%')) {
+      const pct = parseFloat(raw) || 0;
+      return pct >= 20;
+    }
+    const px = parseFloat(raw) || 0;
+    return px >= 10 || (rect.height > 0 && px >= rect.height * 0.28);
+  }
+
+  function inspectInteractiveEl(el) {
+    if (!el || el.nodeType !== 1) return;
+    if (currentMode !== 'oled' && currentMode !== 'acrylic') return;
+
+    // 1. Keep album/playlist cover overlays & media player controls 100% original (zero effects)
+    if (el.closest && el.closest(MEDIA_FX_SKIP)) {
+      el.setAttribute(NO_FX_ATTR, '1');
+      return;
+    }
+
+    // 2. Square outer button/wrapper containing a rounded/circular inner element -> skip square, animate ONLY round
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 16 || rect.height < 16 || rect.width > 420 || rect.height > 120) return;
+    const cs = getComputedStyle(el);
+
+    if (!isRoundedRadius(cs, rect)) {
+      const kids = el.querySelectorAll('button, [role="button"], div, span, a');
+      for (let i = 0; i < kids.length && i < 24; i++) {
+        const k = kids[i];
+        const kr = k.getBoundingClientRect();
+        if (kr.width < 16 || kr.height < 16) continue;
+        if (kr.width < rect.width * 0.42 || kr.height < rect.height * 0.42) continue;
+        const kcs = getComputedStyle(k);
+        if (isRoundedRadius(kcs, kr)) {
+          el.setAttribute(SKIP_SQUARE_ATTR, '1');
+          k.setAttribute(ROUND_TARGET_ATTR, '1');
+          return;
+        }
+      }
+    } else {
+      // If el itself is rounded, ensure no tight square outer button/[role="button"] wrapper draws a square around it
+      let p = el.parentElement;
+      for (let depth = 0; depth < 3 && p && p !== document.body; depth++, p = p.parentElement) {
+        if (p.tagName === 'BUTTON' || p.getAttribute('role') === 'button') {
+          const pr = p.getBoundingClientRect();
+          if (pr.width <= rect.width * 1.9 && pr.height <= rect.height * 1.9 && !isRoundedRadius(getComputedStyle(p), pr)) {
+            p.setAttribute(SKIP_SQUARE_ATTR, '1');
+            el.setAttribute(ROUND_TARGET_ATTR, '1');
+          }
+        }
+      }
+    }
   }
 
   function detectLightSite() {
@@ -177,6 +245,9 @@
         if (rect.width < 18 || rect.height < 18) continue;
         const cs = getComputedStyle(el);
         const role = el.getAttribute('role') || '';
+      if (tag === 'BUTTON' || role === 'button') {
+        inspectInteractiveEl(el);
+      }
 
         // Buttons & pill links inside main/header ("Chat", "Tarefas", "Baixar app") — skip prompt box & sidebar
         if ((tag === 'BUTTON' || tag === 'A' || role === 'button' || role === 'tab') && !el.closest(`[${GEMINI_INPUT_ATTR}]`) && !el.closest('bard-sidenav, nav, aside, message-content, model-response')) {
@@ -267,8 +338,13 @@
       return;
     }
 
-    // 4. Skip generic surface scanner on YouTube & YouTube Music (fully styled via dedicated CSS).
-    if (IS_YOUTUBE || IS_YT_MUSIC) return;
+    // 4. On YouTube & YouTube Music, only tag cover/player buttons as no-fx; layout is styled via dedicated CSS.
+    if (IS_YOUTUBE || IS_YT_MUSIC) {
+      rootNode.querySelectorAll('ytmusic-item-thumbnail-overlay-renderer button, ytmusic-item-thumbnail-overlay-renderer [role="button"], ytmusic-play-button-renderer, ytmusic-play-button-renderer button, ytmusic-player-bar button, ytmusic-player-bar [role="button"], .html5-video-player button, .html5-video-player [role="button"]').forEach((b) => {
+        b.setAttribute(NO_FX_ATTR, '1');
+      });
+      return;
+    }
 
     // 5. Universal surface, search input & menu/button scanner across Google and ALL other websites
     const MEDIA_SKIP =
@@ -292,6 +368,9 @@
       if (rect.width < 18 || rect.height < 16) continue;
 
       const role = el.getAttribute('role') || '';
+      if (tag === 'BUTTON' || role === 'button') {
+        inspectInteractiveEl(el);
+      }
       const isFloating =
         tag === 'DIALOG' ||
         role === 'dialog' ||
@@ -385,6 +464,9 @@
     document.querySelectorAll(`[${GMAIL_ICON_ATTR}]`).forEach((el) => el.removeAttribute(GMAIL_ICON_ATTR));
     document.querySelectorAll(`[${UNIV_INPUT_ATTR}]`).forEach((el) => el.removeAttribute(UNIV_INPUT_ATTR));
     document.querySelectorAll(`[${UNIV_HOVER_ATTR}]`).forEach((el) => el.removeAttribute(UNIV_HOVER_ATTR));
+    document.querySelectorAll(`[${NO_FX_ATTR}]`).forEach((el) => el.removeAttribute(NO_FX_ATTR));
+    document.querySelectorAll(`[${SKIP_SQUARE_ATTR}]`).forEach((el) => el.removeAttribute(SKIP_SQUARE_ATTR));
+    document.querySelectorAll(`[${ROUND_TARGET_ATTR}]`).forEach((el) => el.removeAttribute(ROUND_TARGET_ATTR));
     trackedShadows.forEach((sr) => {
       sr.querySelectorAll('style[data-edge-shadow-style="1"]').forEach((s) => s.remove());
       sr.querySelectorAll(`[${SURFACE_ATTR}],[${GEMINI_GLOW_ATTR}],[${GEMINI_PSEUDO_ATTR}]`).forEach((el) => {
@@ -461,4 +543,20 @@
     }
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
+
+  // Instant hover classification: catches dynamic square-around-round buttons (e.g. WhatsApp mic) & cover/player controls
+  document.addEventListener(
+    'pointerover',
+    (e) => {
+      if (currentMode !== 'oled' && currentMode !== 'acrylic') return;
+      const target = e.target;
+      if (!target || target.nodeType !== 1) return;
+      const btn = target.closest('button, [role="button"], a[role="button"]');
+      if (btn) inspectInteractiveEl(btn);
+      if (target !== btn && target.parentElement && (target.parentElement.tagName === 'BUTTON' || target.parentElement.getAttribute('role') === 'button')) {
+        inspectInteractiveEl(target);
+      }
+    },
+    true
+  );
 })();
