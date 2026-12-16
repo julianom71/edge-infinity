@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Edge Infinity",
   "version": "1.0.0",
-  "description": "Full OLED Black (#000000) & Transparent Acrylic web backdrop with fixed Infinity borders, hover-triggered 360° Galaxy Orbit, and gradient video progress bar for YouTube, YouTube Music, Google, and more.",
+  "description": "Full OLED Black & Transparent Acrylic web theme with Infinity borders, hover 360° Galaxy Orbit, and gradient video bars.",
   "author": "Juliano Mendonça",
   "icons": {
     "16": "icons/icon16.png",
