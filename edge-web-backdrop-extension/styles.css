@@ -557,6 +557,115 @@ html[data-edge-web-backdrop][data-edge-host="gmail"] [data-edge-gmail-icon="1"]:
   box-shadow: 0 0 9px rgba(0, 229, 255, 0.25) !important;
 }
 
+/* Gmail open-email header, dropdown menus (.J-M / [role="menu"]), search suggestions & Reply/Forward buttons — crisp high-contrast OLED text */
+html[data-edge-web-backdrop][data-edge-host="gmail"] .ha,
+html[data-edge-web-backdrop][data-edge-host="gmail"] h2.hP,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .gD,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .M9 .aYF,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .M9 input.aoT,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .M9 textarea.vO,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .J-M,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .J-N,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .J-N-Jz,
+html[data-edge-web-backdrop][data-edge-host="gmail"] [role="menu"],
+html[data-edge-web-backdrop][data-edge-host="gmail"] [role="menu"] *,
+html[data-edge-web-backdrop][data-edge-host="gmail"] [role="menuitem"],
+html[data-edge-web-backdrop][data-edge-host="gmail"] [role="menuitem"] *,
+html[data-edge-web-backdrop][data-edge-host="gmail"] [role="menuitemcheckbox"],
+html[data-edge-web-backdrop][data-edge-host="gmail"] [role="menuitemradio"],
+html[data-edge-web-backdrop][data-edge-host="gmail"] [role="listbox"],
+html[data-edge-web-backdrop][data-edge-host="gmail"] [role="option"],
+html[data-edge-web-backdrop][data-edge-host="gmail"] [role="option"] *,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .gssb_m,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .gssb_m * {
+  color: #f4f6fc !important;
+  opacity: 1 !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gmail"] .go,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .hb,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .g2,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .g3,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .ac2,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .gE .gK {
+  color: #cfd5e3 !important;
+  opacity: 1 !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gmail"] .J-M {
+  background: #050508 !important;
+  background-color: #050508 !important;
+  border: 1px solid rgba(157, 78, 221, 0.35) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gmail"] .J-Kh {
+  border-top-color: #232636 !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gmail"] .J-N-JE,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .J-N-JE * {
+  color: #7d8499 !important;
+}
+
+/* Brighten dark monochrome PNG/SVG icons in Gmail open-email headers & popup menus */
+html[data-edge-web-backdrop][data-edge-host="gmail"] .J-M .J-N-JX,
+html[data-edge-web-backdrop][data-edge-host="gmail"] [role="menu"] .J-N-JX,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .ha .T-I-J3,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .ade .T-I-J3,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .gE .T-I-J3,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .gH .T-I-J3,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .gH .hB,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .gH .ajz,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .h7 .hB,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .h7 .ajz,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .h7 .T-I-J3,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .amn .ams::before {
+  filter: invert(1) brightness(1.85) !important;
+  opacity: 0.92 !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gmail"] [role="menu"] svg,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .ha svg,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .gE svg,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .gH svg {
+  fill: #e8ecf8 !important;
+  color: #e8ecf8 !important;
+  opacity: 0.95 !important;
+}
+
+/* Gmail subject label tag ("Caixa de entrada x") & bottom Reply / Forward ("Responder" / "Encaminhar") pills in OLED */
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .ha .hN,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .ha .hO {
+  background: #141622 !important;
+  background-color: #141622 !important;
+  color: #f1f4fc !important;
+}
+
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .amn .ams,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .amn [role="button"],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .bkH,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .bkG,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .bkI {
+  background: #050508 !important;
+  background-color: #050508 !important;
+  color: #f4f6fc !important;
+  border: 1px solid #26293a !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gmail"] .amn .ams:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .bkH:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .bkG:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .bkI:hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.22) !important;
+}
+
 /* ----------------------------------------------------------------------------
  * GEMINI (gemini.google.com) DEDICATED FULL OLED, ACRYLIC & INFINITY BORDERS
  * ---------------------------------------------------------------------------- */
@@ -1486,6 +1595,10 @@ html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on
 html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .TO:hover,
 html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .aim:hover .TO,
 html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] [data-edge-gmail-icon="1"]:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .amn .ams:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .bkH:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .bkG:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .bkI:hover,
 html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] bard-sidenav button:hover,
 html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] bard-sidenav a:hover,
 html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] .conversation:hover,
