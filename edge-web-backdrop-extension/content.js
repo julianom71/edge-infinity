@@ -146,9 +146,9 @@
         if (best) best.setAttribute(GEMINI_INPUT_ATTR, '1');
       });
 
-      // 3b. Scan Gemini surfaces, radial blue glow layers, and pill buttons ("Chat", "Tarefas", "Baixar app")
-      const gNodes = rootNode.querySelectorAll('div, header, footer, nav, aside, section, main, button, a, [role="button"], [role="tab"]');
-      for (let i = 0; i < gNodes.length && i < 900; i++) {
+      // 3b. Scan Gemini surfaces, blue ambient glow layers/canvases, and pill buttons ("Chat", "Tarefas", "Baixar app")
+      const gNodes = rootNode.querySelectorAll('div, header, footer, nav, aside, section, main, canvas, chat-window, chat-window-content, infinite-scroller, button, a, [role="button"], [role="tab"]');
+      for (let i = 0; i < gNodes.length && i < 1100; i++) {
         const el = gNodes[i];
         if (el.shadowRoot) scanElements(el.shadowRoot, false);
         if (el.hasAttribute(GEMINI_INPUT_ATTR)) continue;
@@ -168,22 +168,26 @@
           }
         }
 
-        // Hide large ambient blue radial-gradient / blur glow backdrops in OLED mode
-        if (tag === 'DIV' && rect.width >= 220 && rect.height >= 160 && !el.querySelector('textarea, [role="textbox"], button, a')) {
+        // Hide large decorative blue glow backdrops or background canvases in OLED mode
+        if ((tag === 'DIV' || tag === 'CANVAS') && rect.width >= 220 && rect.height >= 160 && !el.querySelector('textarea, [role="textbox"], button, a')) {
           const bgImg = cs.backgroundImage || '';
           const flt = cs.filter || '';
-          if (bgImg.includes('gradient') || flt.includes('blur')) {
+          const isBgCanvas = tag === 'CANVAS' && (cs.position === 'absolute' || cs.position === 'fixed' || cs.pointerEvents === 'none');
+          if (bgImg.includes('gradient') || flt.includes('blur') || isBgCanvas) {
             el.setAttribute(GEMINI_GLOW_ATTR, '1');
             continue;
           }
         }
 
-        // Force any dark-grey/blue-grey containers (top-left header, bottom-left Pro bar, cards) to pure OLED
-        if (tag !== 'BUTTON' && tag !== 'A' && !el.closest(`[${GEMINI_INPUT_ATTR}]`)) {
+        // Force any dark-grey/dark-blue containers & gradient backdrops (including ::before/::after) to pure OLED
+        if (tag !== 'BUTTON' && tag !== 'A' && tag !== 'CANVAS' && !el.closest(`[${GEMINI_INPUT_ATTR}]`)) {
           const bgImg = cs.backgroundImage || '';
+          const beforeBg = getComputedStyle(el, '::before').backgroundImage || '';
+          const afterBg = getComputedStyle(el, '::after').backgroundImage || '';
           const c = parseRgba(cs.backgroundColor);
-          const isDarkBg = c && c.a >= 0.3 && Math.max(c.r, c.g, c.b) <= 92 && Math.max(c.r, c.g, c.b) >= 6;
-          if (isDarkBg || (bgImg !== 'none' && bgImg.includes('gradient'))) {
+          const isDarkOrBlueBg = c && c.a >= 0.25 && c.r <= 92 && c.g <= 96 && c.b <= 145 && Math.max(c.r, c.g, c.b) >= 4;
+          const hasGrad = bgImg.includes('gradient') || beforeBg.includes('gradient') || afterBg.includes('gradient');
+          if (isDarkOrBlueBg || hasGrad) {
             el.setAttribute(SURFACE_ATTR, '1');
           }
         }

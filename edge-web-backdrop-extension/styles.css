@@ -605,11 +605,35 @@ html[data-edge-web-backdrop][data-edge-host="gemini"] bard-sidenav .mdc-button__
   opacity: 0 !important;
 }
 
-/* Hide Gemini ambient blue glow layers in OLED mode */
+/* Hide Gemini ambient blue glow layers, background canvases, and ::before/::after gradient halos in OLED mode */
 html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-edge-gemini-glow="1"] {
   opacity: 0 !important;
   visibility: hidden !important;
   background: transparent !important;
+  background-image: none !important;
+}
+
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-window,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-window-content,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] infinite-scroller,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] zero-state,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] zero-state-v2,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .chat-history,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .conversation-container,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .content-container,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-edge-oled-surface="1"],
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-edge-oled-surface="1"]::before,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-edge-oled-surface="1"]::after,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] main::before,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] main::after,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-app::before,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-app::after,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-window::before,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-window::after,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] bard-sidenav-content::before,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] bard-sidenav-content::after {
+  background: #000000 !important;
+  background-color: #000000 !important;
   background-image: none !important;
 }
 
