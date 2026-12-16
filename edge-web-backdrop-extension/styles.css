@@ -60,6 +60,19 @@ html[data-edge-web-backdrop="oled"] body {
   --yt-spec-brand-background-primary: #000000 !important;
   --yt-spec-brand-background-secondary: #000000 !important;
   --yt-frosted-glass-desktop: #000000 !important;
+  /* YouTube Live Chat OLED tokens */
+  --yt-live-chat-background-color: #000000 !important;
+  --yt-live-chat-secondary-background-color: #000000 !important;
+  --yt-live-chat-action-panel-background-color: #000000 !important;
+  --yt-live-chat-action-panel-background-color-transparent: rgba(0, 0, 0, 0.94) !important;
+  --yt-live-chat-header-background-color: #000000 !important;
+  --yt-live-chat-sub-panel-background-color: #000000 !important;
+  --yt-live-chat-sub-panel-background-color-transparent: rgba(0, 0, 0, 0.94) !important;
+  --yt-live-chat-message-input-background-color: #050508 !important;
+  --yt-live-chat-vem-background-color: #050508 !important;
+  --yt-live-chat-toast-background-color: #050508 !important;
+  --yt-live-chat-shimmer-background-color: #08080c !important;
+  --yt-live-chat-banner-gradient-scrim: linear-gradient(#000000, transparent) !important;
   --ytmusic-color-black1: #000000 !important;
   --ytmusic-color-black2: #000000 !important;
   --ytmusic-color-black3: #050507 !important;
@@ -169,6 +182,29 @@ html[data-edge-web-backdrop="oled"] ytd-engagement-panel-section-list-renderer,
 html[data-edge-web-backdrop="oled"] #panels,
 html[data-edge-web-backdrop="oled"] ytd-playlist-panel-renderer .header,
 html[data-edge-web-backdrop="oled"] ytd-playlist-panel-renderer #items,
+html[data-edge-web-backdrop="oled"] ytd-live-chat-frame,
+html[data-edge-web-backdrop="oled"] ytd-live-chat-frame #show-hide-button,
+html[data-edge-web-backdrop="oled"] yt-live-chat-app,
+html[data-edge-web-backdrop="oled"] yt-live-chat-renderer,
+html[data-edge-web-backdrop="oled"] yt-live-chat-header-renderer,
+html[data-edge-web-backdrop="oled"] yt-live-chat-item-list-renderer,
+html[data-edge-web-backdrop="oled"] yt-live-chat-message-input-renderer,
+html[data-edge-web-backdrop="oled"] yt-live-chat-restricted-participation-renderer,
+html[data-edge-web-backdrop="oled"] yt-live-chat-action-panel-renderer,
+html[data-edge-web-backdrop="oled"] yt-live-chat-ticker-renderer,
+html[data-edge-web-backdrop="oled"] yt-live-chat-banner-manager,
+html[data-edge-web-backdrop="oled"] yt-live-chat-viewer-engagement-message-renderer,
+html[data-edge-web-backdrop="oled"] yt-live-chat-app #contents,
+html[data-edge-web-backdrop="oled"] yt-live-chat-app #chat,
+html[data-edge-web-backdrop="oled"] yt-live-chat-app #chat-messages,
+html[data-edge-web-backdrop="oled"] yt-live-chat-app #item-scroller,
+html[data-edge-web-backdrop="oled"] yt-live-chat-app #items,
+html[data-edge-web-backdrop="oled"] yt-live-chat-app #input-panel,
+html[data-edge-web-backdrop="oled"] yt-live-chat-app #panel-pages,
+html[data-edge-web-backdrop="oled"] yt-live-chat-app yt-emoji-picker-renderer,
+html[data-edge-web-backdrop="oled"] yt-live-chat-app #search-panel,
+html[data-edge-web-backdrop="oled"] yt-live-chat-app #categories,
+html[data-edge-web-backdrop="oled"] yt-live-chat-app #category-buttons,
 html[data-edge-web-backdrop="oled"] #page-manager,
 html[data-edge-web-backdrop="oled"] #columns,
 html[data-edge-web-backdrop="oled"] #primary,
@@ -1050,6 +1086,79 @@ html[data-edge-web-backdrop="oled"] chip-shape button {
   box-sizing: border-box !important;
 }
 
+/* YouTube Live Chat input pill & circular action buttons ($, Heart, Emoji, Send) — Pure OLED + strictly round circles */
+html[data-edge-web-backdrop="oled"] yt-live-chat-app {
+  --yt-spec-additive-background: #050508 !important;
+  --yt-spec-badge-chip-background: #050508 !important;
+  --yt-spec-10-percent-layer: #1a1a24 !important;
+  --yt-spec-raised-background: #000000 !important;
+  --yt-spec-base-background: #000000 !important;
+  --yt-spec-general-background-a: #000000 !important;
+}
+
+html[data-edge-web-backdrop="oled"] yt-live-chat-message-input-renderer #input-container,
+html[data-edge-web-backdrop="oled"] yt-live-chat-message-input-renderer #message-input {
+  background: #050508 !important;
+  background-color: #050508 !important;
+  border: 1px solid #222230 !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop] yt-live-chat-message-input-renderer yt-live-chat-text-input-field-renderer,
+html[data-edge-web-backdrop] yt-live-chat-message-input-renderer #input,
+html[data-edge-web-backdrop] yt-live-chat-icon-toggle-button-renderer,
+html[data-edge-web-backdrop] yt-reaction-control-panel-button-view-model,
+html[data-edge-web-backdrop] yt-live-chat-message-input-renderer #picker-buttons,
+html[data-edge-web-backdrop] yt-live-chat-message-input-renderer #product-picker,
+html[data-edge-web-backdrop] yt-live-chat-message-input-renderer #reaction-control-panel {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-edge-web-backdrop="oled"] yt-live-chat-app yt-icon-button,
+html[data-edge-web-backdrop="oled"] yt-live-chat-message-input-renderer yt-icon-button,
+html[data-edge-web-backdrop="oled"] yt-live-chat-message-input-renderer yt-button-shape button,
+html[data-edge-web-backdrop="oled"] yt-live-chat-message-input-renderer yt-button-view-model button,
+html[data-edge-web-backdrop="oled"] yt-live-chat-message-input-renderer .yt-spec-button-shape-next--icon-button,
+html[data-edge-web-backdrop="oled"] yt-reaction-control-panel-button-view-model button,
+html[data-edge-web-backdrop="oled"] yt-live-chat-reaction-control-panel-overlay-view-model button {
+  background: #050508 !important;
+  background-color: #050508 !important;
+  border: 1px solid #1e1e28 !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop="oled"] yt-live-chat-message-input-renderer #input-container yt-icon-button,
+html[data-edge-web-backdrop="oled"] yt-live-chat-message-input-renderer #picker-buttons yt-icon-button {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+}
+
+html[data-edge-web-backdrop] yt-live-chat-app yt-icon-button > button#button,
+html[data-edge-web-backdrop] yt-live-chat-app yt-icon-button > button#button:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+html[data-edge-web-backdrop] yt-live-chat-app yt-icon-button:hover,
+html[data-edge-web-backdrop] yt-live-chat-message-input-renderer yt-icon-button:hover,
+html[data-edge-web-backdrop] yt-live-chat-message-input-renderer yt-button-shape button:hover,
+html[data-edge-web-backdrop] yt-live-chat-message-input-renderer yt-button-view-model button:hover,
+html[data-edge-web-backdrop] yt-reaction-control-panel-button-view-model button:hover,
+html[data-edge-web-backdrop] yt-live-chat-reaction-control-panel-overlay-view-model button:hover {
+  border-radius: 50% !important;
+}
+
 /* YouTube "+ Criar" / "+ Create" topbar button & YouTube Music "+ Nova playlist" sidebar button */
 html[data-edge-web-backdrop] #buttons ytd-button-renderer yt-button-shape button,
 html[data-edge-web-backdrop] ytd-masthead .yt-spec-button-shape-next--tonal,
@@ -1277,7 +1386,15 @@ html[data-edge-web-backdrop][data-edge-host="universal"] #menu a:hover,
 html[data-edge-web-backdrop][data-edge-host="universal"] .dropdown-menu a:hover,
 html[data-edge-web-backdrop][data-edge-host="universal"] [data-edge-infinity-hover="1"]:hover,
 html[data-edge-web-backdrop][data-edge-host="universal"] header a:not([href="/"]):hover,
-html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer *):not(ytmusic-two-row-item-renderer .image-wrapper *):not(ytmusic-two-row-item-renderer .menu *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover {
+html[data-edge-web-backdrop] yt-live-chat-app yt-icon-button:hover,
+html[data-edge-web-backdrop] yt-live-chat-message-input-renderer yt-icon-button:hover,
+html[data-edge-web-backdrop] yt-live-chat-message-input-renderer yt-button-shape button:hover,
+html[data-edge-web-backdrop] yt-live-chat-message-input-renderer yt-button-view-model button:hover,
+html[data-edge-web-backdrop] yt-reaction-control-panel-button-view-model button:hover,
+html[data-edge-web-backdrop] yt-live-chat-reaction-control-panel-overlay-view-model button:hover,
+html[data-edge-web-backdrop] yt-live-chat-message-input-renderer #input-container:hover,
+html[data-edge-web-backdrop] yt-live-chat-message-input-renderer #input-container:focus-within,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(yt-icon-button > button):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer *):not(ytmusic-two-row-item-renderer .image-wrapper *):not(ytmusic-two-row-item-renderer .menu *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover {
   background:
     linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
     linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
@@ -1411,7 +1528,15 @@ html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="treeitem"]:hov
 html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] nav a:not(#logo):not([aria-label*="Início"]):not([aria-label*="Home"]):hover,
 html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] aside a:not(#logo):hover,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] header a:not([href="/"]):hover,
-html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer *):not(ytmusic-two-row-item-renderer .image-wrapper *):not(ytmusic-two-row-item-renderer .menu *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-live-chat-app yt-icon-button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-live-chat-message-input-renderer yt-icon-button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-live-chat-message-input-renderer yt-button-shape button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-live-chat-message-input-renderer yt-button-view-model button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-reaction-control-panel-button-view-model button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-live-chat-reaction-control-panel-overlay-view-model button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-live-chat-message-input-renderer #input-container:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-live-chat-message-input-renderer #input-container:focus-within,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(yt-icon-button > button):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer *):not(ytmusic-two-row-item-renderer .image-wrapper *):not(ytmusic-two-row-item-renderer .menu *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #description.ytd-watch-metadata:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-playlist-panel-renderer > #container:hover,
