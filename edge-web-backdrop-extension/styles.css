@@ -525,14 +525,18 @@ html[data-edge-web-backdrop][data-edge-host="universal"] input[aria-label*="Sear
   box-shadow: 0 0 8px rgba(77, 124, 254, 0.16) !important;
 }
 
-/* Keep ALL inner inputs & buttons inside Google, Gmail, YouTube & YT Music search ovals completely clean */
+/* Keep ALL inner inputs, forms & buttons inside Google, Gmail, YouTube & YT Music search ovals completely clean (ZERO inner box, ZERO vertical divider) */
 html[data-edge-web-backdrop] .RNNXgb input,
 html[data-edge-web-backdrop] ytd-searchbox input,
 html[data-edge-web-backdrop] yt-searchbox input,
+html[data-edge-web-backdrop] form.ytSearchboxComponentSearchForm,
 html[data-edge-web-backdrop] .ytSearchboxComponentInputBox,
+html[data-edge-web-backdrop] .ytSearchboxComponentInputBoxHasFocus,
 html[data-edge-web-backdrop] .ytSearchboxComponentInputBox input,
+html[data-edge-web-backdrop] .ytSearchboxComponentInput,
 html[data-edge-web-backdrop] #container.ytd-searchbox,
 html[data-edge-web-backdrop] .ytSearchboxComponentSearchButton,
+html[data-edge-web-backdrop] .ytSearchboxComponentSearchButtonDark,
 html[data-edge-web-backdrop] button.ytSearchboxComponentSearchButton,
 html[data-edge-web-backdrop] #search-icon-legacy,
 html[data-edge-web-backdrop] ytmusic-search-box input,
@@ -545,6 +549,7 @@ html[data-edge-web-backdrop][data-edge-host="gmail"] form#aso_search_form_anchor
   background-color: transparent !important;
   border: none !important;
   box-shadow: none !important;
+  outline: none !important;
 }
 
 /* SINGLE UNBROKEN COMPLETE OVAL PILL: Google, Gmail, YouTube & YouTube Music
@@ -575,6 +580,35 @@ html[data-edge-web-backdrop="oled"] ytd-notification-topbar-button-renderer butt
   border-radius: 50% !important;
   box-sizing: border-box !important;
   box-shadow: 0 0 8px rgba(77, 124, 254, 0.16) !important;
+}
+
+/* YouTube, YouTube Music & Google profile avatar: crisp round 1px ring directly around the photo (NEVER a square box) */
+html[data-edge-web-backdrop] button#avatar-btn,
+html[data-edge-web-backdrop] ytd-topbar-menu-button-renderer button#avatar-btn,
+html[data-edge-web-backdrop] ytmusic-settings-button button {
+  background:
+    linear-gradient(var(--edge-pill-bg, #050508), var(--edge-pill-bg, #050508)) padding-box,
+    linear-gradient(135deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  padding: 2px !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.22) !important;
+}
+
+html[data-edge-web-backdrop] button#avatar-btn yt-img-shadow,
+html[data-edge-web-backdrop] button#avatar-btn img,
+html[data-edge-web-backdrop] ytmusic-settings-button yt-img-shadow,
+html[data-edge-web-backdrop] ytmusic-settings-button img {
+  border-radius: 50% !important;
+  margin: 0 !important;
 }
 
 /* Acrylic unified complete oval pill: Google, Gmail, YouTube & YouTube Music */
@@ -909,6 +943,8 @@ html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #voice-search-button yt-button-shape button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-button-renderer#voice-search-button button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-notification-topbar-button-renderer button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] button#avatar-btn:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-settings-button button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-infinity-pill="1"]:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-infinity-circle="1"]:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="submit"]:hover,
@@ -967,10 +1003,15 @@ html[data-edge-web-backdrop] ytd-searchbox input:hover,
 html[data-edge-web-backdrop] ytd-searchbox input:focus,
 html[data-edge-web-backdrop] yt-searchbox input:hover,
 html[data-edge-web-backdrop] yt-searchbox input:focus,
+html[data-edge-web-backdrop] form.ytSearchboxComponentSearchForm:hover,
 html[data-edge-web-backdrop] .ytSearchboxComponentInputBox:hover,
+html[data-edge-web-backdrop] .ytSearchboxComponentInputBoxHasFocus,
 html[data-edge-web-backdrop] .ytSearchboxComponentInputBox input:hover,
 html[data-edge-web-backdrop] .ytSearchboxComponentInputBox input:focus,
+html[data-edge-web-backdrop] .ytSearchboxComponentInput:hover,
+html[data-edge-web-backdrop] .ytSearchboxComponentInput:focus,
 html[data-edge-web-backdrop] .ytSearchboxComponentSearchButton:hover,
+html[data-edge-web-backdrop] .ytSearchboxComponentSearchButtonDark:hover,
 html[data-edge-web-backdrop] button.ytSearchboxComponentSearchButton:hover,
 html[data-edge-web-backdrop] #search-icon-legacy:hover,
 html[data-edge-web-backdrop] ytmusic-search-box input:hover,
