@@ -981,17 +981,37 @@ html[data-edge-web-backdrop] input.RNmpXc {
   box-shadow: 0 0 8px rgba(77, 124, 254, 0.16) !important;
 }
 
-/* YouTube "+ Criar" / "+ Create" topbar button */
+/* YouTube Music & YouTube filter chips ("Podcasts", "Para treinar", "Energia", etc.) — Pure OLED #000000 at rest */
+html[data-edge-web-backdrop="oled"] ytmusic-chip-cloud-chip-renderer a.yt-simple-endpoint,
+html[data-edge-web-backdrop="oled"] ytmusic-chip-cloud-chip-renderer .gradient-box,
+html[data-edge-web-backdrop="oled"] ytmusic-chip-cloud-chip-renderer #chip-container,
+html[data-edge-web-backdrop="oled"] yt-chip-cloud-chip-renderer #chip-container,
+html[data-edge-web-backdrop="oled"] chip-shape button {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+  border: 1px solid #1e1e28 !important;
+  color: #f1f1f1 !important;
+  box-sizing: border-box !important;
+}
+
+/* YouTube "+ Criar" / "+ Create" topbar button & YouTube Music "+ Nova playlist" sidebar button */
 html[data-edge-web-backdrop] #buttons ytd-button-renderer yt-button-shape button,
 html[data-edge-web-backdrop] ytd-masthead .yt-spec-button-shape-next--tonal,
 html[data-edge-web-backdrop] ytd-masthead button[aria-label*="Criar"],
-html[data-edge-web-backdrop] ytd-masthead button[aria-label*="Create"] {
+html[data-edge-web-backdrop] ytd-masthead button[aria-label*="Create"],
+html[data-edge-web-backdrop] ytmusic-guide-renderer #new-playlist-button button,
+html[data-edge-web-backdrop] ytmusic-guide-renderer yt-button-renderer button,
+html[data-edge-web-backdrop] ytmusic-guide-renderer .yt-spec-button-shape-next--tonal,
+html[data-edge-web-backdrop] ytmusic-guide-renderer button.yt-spec-button-shape-next,
+html[data-edge-web-backdrop] ytmusic-guide-section-renderer yt-button-renderer button {
   background:
-    linear-gradient(#060609, #060609) padding-box,
+    linear-gradient(var(--edge-pill-bg, #060609), var(--edge-pill-bg, #060609)) padding-box,
     linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
   border: 1px solid transparent !important;
   border-radius: 999px !important;
   box-sizing: border-box !important;
+  color: #ffffff !important;
   box-shadow: 0 0 8px rgba(157, 78, 221, 0.18) !important;
 }
 
@@ -1182,6 +1202,8 @@ html[data-edge-web-backdrop] ytmusic-menu-service-item-renderer:hover,
 html[data-edge-web-backdrop] yt-chip-cloud-chip-renderer #chip-container:hover,
 html[data-edge-web-backdrop] chip-shape button:hover,
 html[data-edge-web-backdrop] ytmusic-chip-cloud-chip-renderer a.yt-simple-endpoint:hover,
+html[data-edge-web-backdrop] ytmusic-chip-cloud-chip-renderer .gradient-box:hover,
+html[data-edge-web-backdrop] ytmusic-chip-cloud-chip-renderer #chip-container:hover,
 html[data-edge-web-backdrop] .G43f7e li:hover,
 html[data-edge-web-backdrop] .sbhl,
 html[data-edge-web-backdrop] .ytSuggestionComponentSuggestion:hover,
@@ -1283,6 +1305,11 @@ html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #buttons ytd-button-r
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-masthead .yt-spec-button-shape-next--tonal:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-masthead button[aria-label*="Criar"]:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-masthead button[aria-label*="Create"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-guide-renderer #new-playlist-button button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-guide-renderer yt-button-renderer button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-guide-renderer .yt-spec-button-shape-next--tonal:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-guide-renderer button.yt-spec-button-shape-next:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-guide-section-renderer yt-button-renderer button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #subscribe-button button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #sponsor-button button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-subscribe-button-renderer button:hover,
@@ -1321,6 +1348,8 @@ html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-menu-service-
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-chip-cloud-chip-renderer #chip-container:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] chip-shape button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-chip-cloud-chip-renderer a.yt-simple-endpoint:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-chip-cloud-chip-renderer .gradient-box:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-chip-cloud-chip-renderer #chip-container:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .G43f7e li:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytSuggestionComponentSuggestion:hover,
 html[data-edge-web-backdrop][data-edge-host="google-widget"][data-edge-gradient-anim="on"] a:hover,
