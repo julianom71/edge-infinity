@@ -922,6 +922,53 @@ html[data-edge-web-backdrop] [data-edge-round-circle="1"]:hover {
   border-radius: 50% !important;
 }
 
+/* YouTube Music player bar: eliminate dull grey hover circle everywhere, keep Prev/Play/Next original, give Volume/Repeat/Shuffle/Fullscreen crisp icons & circular Galaxy Orbit */
+html[data-edge-web-backdrop] ytmusic-player-bar yt-interaction,
+html[data-edge-web-backdrop] ytmusic-player-bar .yt-spec-touch-feedback-shape__fill,
+html[data-edge-web-backdrop] ytmusic-player-bar paper-ripple,
+html[data-edge-web-backdrop] ytmusic-player-bar tp-yt-paper-icon-button::before,
+html[data-edge-web-backdrop] ytmusic-player-bar yt-icon-button::before {
+  background: transparent !important;
+  opacity: 0 !important;
+}
+
+html[data-edge-web-backdrop] ytmusic-player-bar .right-controls-buttons tp-yt-paper-icon-button,
+html[data-edge-web-backdrop] ytmusic-player-bar .right-controls-buttons yt-icon-button,
+html[data-edge-web-backdrop] ytmusic-player-bar .right-controls-buttons .yt-spec-button-shape-next,
+html[data-edge-web-backdrop] ytmusic-player-bar #right-controls yt-button-shape button {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #e4e8f2 !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop] ytmusic-player-bar .right-controls-buttons tp-yt-paper-icon-button:hover,
+html[data-edge-web-backdrop] ytmusic-player-bar .right-controls-buttons yt-icon-button:hover,
+html[data-edge-web-backdrop] ytmusic-player-bar .right-controls-buttons .yt-spec-button-shape-next:hover,
+html[data-edge-web-backdrop] ytmusic-player-bar #right-controls yt-button-shape button:hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(135deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 9px rgba(0, 229, 255, 0.25) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-player-bar .right-controls-buttons tp-yt-paper-icon-button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-player-bar .right-controls-buttons yt-icon-button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-player-bar .right-controls-buttons .yt-spec-button-shape-next:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-player-bar #right-controls yt-button-shape button:hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    conic-gradient(from var(--edge-angle), #0a0616 0deg, #1d113d 65deg, #4d7cfe 135deg, #00e5ff 185deg, #b845ff 238deg, #ff2e93 290deg, #1d113d 338deg, #0a0616 360deg) border-box !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 11px rgba(0, 229, 255, 0.28) !important;
+  animation: edgeGalaxyOrbit 2.0s linear infinite !important;
+}
+
 /* YouTube Music album/playlist header circular action buttons (Bookmark/Save, 3-dots, etc.) — Pure OLED + strictly circular */
 html[data-edge-web-backdrop="oled"] ytmusic-responsive-header-renderer yt-button-renderer button,
 html[data-edge-web-backdrop="oled"] ytmusic-responsive-header-renderer ytmusic-toggle-button-renderer,
@@ -1723,8 +1770,10 @@ html[data-edge-web-backdrop] .ytp-button:hover,
 html[data-edge-web-backdrop] .ytp-next-button:hover,
 html[data-edge-web-backdrop] .ytp-prev-button:hover,
 html[data-edge-web-backdrop] .ytp-play-button:hover,
-html[data-edge-web-backdrop] ytmusic-player-bar button:hover,
-html[data-edge-web-backdrop] ytmusic-player-bar tp-yt-paper-icon-button:hover,
+html[data-edge-web-backdrop] ytmusic-player-bar .left-controls-buttons button:hover,
+html[data-edge-web-backdrop] ytmusic-player-bar .left-controls-buttons tp-yt-paper-icon-button:hover,
+html[data-edge-web-backdrop] ytmusic-player-bar .middle-controls-buttons button:hover,
+html[data-edge-web-backdrop] ytmusic-player-bar .middle-controls-buttons tp-yt-paper-icon-button:hover,
 html[data-edge-web-backdrop] .vjs-control-bar button:hover,
 html[data-edge-web-backdrop] .plyr__controls button:hover,
 html[data-edge-web-backdrop] .RNNXgb input:hover,
