@@ -1095,7 +1095,7 @@ html[data-edge-web-backdrop] [role="menuitem"]:hover,
 html[data-edge-web-backdrop] [role="option"]:hover,
 html[data-edge-web-backdrop] [role="tab"]:hover,
 html[data-edge-web-backdrop] [role="treeitem"]:hover,
-html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) a[role="button"]:hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) a[role="button"]:not(.ytp-button):not([class*="ytp-"]):hover,
 html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) [role="button"]:not(.ytp-button):not([class*="ytp-"]):hover,
 html[data-edge-web-backdrop] input[type="submit"]:hover,
 html[data-edge-web-backdrop] input[type="button"]:hover,
@@ -1203,7 +1203,7 @@ html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-infinity-p
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-infinity-circle="1"]:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="submit"]:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="button"]:hover,
-html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] a[role="button"]:hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] a[role="button"]:not(.ytp-button):not([class*="ytp-"]):hover,
 html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] [role="button"]:not(.ytp-button):not([class*="ytp-"]):hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-guide-entry-renderer:hover tp-yt-paper-item,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-guide-entry-renderer:hover tp-yt-paper-item,
@@ -1251,6 +1251,16 @@ html[data-edge-web-backdrop] dislike-button-view-model button:hover {
 }
 
 html[data-edge-web-backdrop] .html5-video-player button:hover,
+html[data-edge-web-backdrop] .html5-video-player a:hover,
+html[data-edge-web-backdrop] .html5-video-player [role="button"]:hover,
+html[data-edge-web-backdrop] .ytp-button:hover,
+html[data-edge-web-backdrop] .ytp-next-button:hover,
+html[data-edge-web-backdrop] .ytp-prev-button:hover,
+html[data-edge-web-backdrop] .ytp-play-button:hover,
+html[data-edge-web-backdrop] ytmusic-player-bar button:hover,
+html[data-edge-web-backdrop] ytmusic-player-bar tp-yt-paper-icon-button:hover,
+html[data-edge-web-backdrop] .vjs-control-bar button:hover,
+html[data-edge-web-backdrop] .plyr__controls button:hover,
 html[data-edge-web-backdrop] .RNNXgb input:hover,
 html[data-edge-web-backdrop] .RNNXgb input:focus,
 html[data-edge-web-backdrop] .RNNXgb [role="button"]:hover,
@@ -1293,6 +1303,18 @@ html[data-edge-web-backdrop] ytmusic-nav-bar a.ytmusic-nav-bar:hover {
   border: none !important;
   box-shadow: none !important;
   animation: none !important;
+}
+
+/* Media player controls: ZERO outer box/border — color & neon glow ONLY on the icon glyph on hover */
+html[data-edge-web-backdrop] .html5-video-player .ytp-button:hover svg,
+html[data-edge-web-backdrop] .html5-video-player .ytp-button:hover svg path,
+html[data-edge-web-backdrop] .html5-video-player a.ytp-button:hover svg,
+html[data-edge-web-backdrop] .html5-video-player a.ytp-button:hover svg path,
+html[data-edge-web-backdrop] ytmusic-player-bar button:hover svg,
+html[data-edge-web-backdrop] ytmusic-player-bar tp-yt-paper-icon-button:hover svg {
+  fill: #00e5ff !important;
+  color: #00e5ff !important;
+  filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.85)) drop-shadow(0 0 10px rgba(184, 69, 255, 0.65)) !important;
 }
 
 /* Hover animation on Gmail / Imagens gradient underline */
