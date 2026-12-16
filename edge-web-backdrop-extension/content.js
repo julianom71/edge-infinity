@@ -119,6 +119,10 @@
     if (!el || el.nodeType !== 1) return;
     if (currentMode !== 'oled' && currentMode !== 'acrylic') return;
 
+    // Gmail header/side-rail icons are handled by the dedicated floating ring (see showGmailRing); tagging them here
+    // would add a second, deformed ring from the generic round-button rules.
+    if (IS_GMAIL && el.closest && el.closest('header, .bAw, [role="banner"]')) return;
+
     // 0. Never touch elements already governed by dedicated, pixel-exact CSS rules (prevents regressions)
     if (el.closest && el.closest('ytd-masthead, ytmusic-nav-bar, #voice-search-button, ytd-notification-topbar-button-renderer, button#avatar-btn, segmented-like-dislike-button-view-model, [data-edge-yt-chat-btn="1"]')) {
       return;
