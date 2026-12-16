@@ -19,6 +19,8 @@
   const SKIP_SQUARE_ATTR = 'data-edge-skip-square';
   const ROUND_TARGET_ATTR = 'data-edge-round-target';
   const ROUND_CIRCLE_ATTR = 'data-edge-round-circle';
+  const YT_CHAT_CARD_ATTR = 'data-edge-yt-chat-card';
+  const YT_CHAT_BTN_ATTR = 'data-edge-yt-chat-btn';
 
   const MEDIA_FX_SKIP =
     '.html5-video-player, ytmusic-item-thumbnail-overlay-renderer, ytmusic-play-button-renderer, ' +
@@ -111,6 +113,11 @@
   function inspectInteractiveEl(el) {
     if (!el || el.nodeType !== 1) return;
     if (currentMode !== 'oled' && currentMode !== 'acrylic') return;
+
+    // 0. Never touch elements already governed by dedicated, pixel-exact CSS rules (prevents regressions)
+    if (el.closest && el.closest('ytd-masthead, ytmusic-nav-bar, #voice-search-button, ytd-notification-topbar-button-renderer, button#avatar-btn, segmented-like-dislike-button-view-model, [data-edge-yt-chat-btn="1"]')) {
+      return;
+    }
 
     // 1. Keep album/playlist cover overlays & media player controls 100% original (zero effects)
     if (el.closest && el.closest(MEDIA_FX_SKIP)) {
@@ -367,11 +374,30 @@
       return;
     }
 
-    // 4. On YouTube & YouTube Music, only tag cover/player buttons as no-fx; layout is styled via dedicated CSS.
+    // 4. On YouTube & YouTube Music, tag cover/player buttons as no-fx and detect collapsed Live Chat teaser card.
     if (IS_YOUTUBE || IS_YT_MUSIC) {
       rootNode.querySelectorAll('ytmusic-item-thumbnail-overlay-renderer button, ytmusic-item-thumbnail-overlay-renderer [role="button"], ytmusic-play-button-renderer, ytmusic-play-button-renderer button, ytmusic-player-bar button, ytmusic-player-bar [role="button"], .html5-video-player button, .html5-video-player [role="button"]').forEach((b) => {
         b.setAttribute(NO_FX_ATTR, '1');
       });
+
+      if (IS_YOUTUBE) {
+        rootNode.querySelectorAll('ytd-watch-flexy button, #secondary button, #below button').forEach((btn) => {
+          const txt = (btn.textContent || btn.getAttribute('aria-label') || '').trim().toLowerCase();
+          if (txt === 'abrir painel' || txt === 'open panel' || txt === 'mostrar chat' || txt === 'show chat' || txt === 'mostrar replay do chat' || txt === 'show chat replay') {
+            btn.setAttribute(YT_CHAT_BTN_ATTR, '1');
+            let card = btn.parentElement;
+            for (let depth = 0; depth < 8 && card && card !== document.body; depth++, card = card.parentElement) {
+              const r = card.getBoundingClientRect();
+              const cs = getComputedStyle(card);
+              const br = parseFloat(cs.borderTopLeftRadius) || 0;
+              if (r.width >= 260 && r.height >= 54 && r.height <= 220 && (br >= 8 || card.tagName === 'YTD-LIVE-CHAT-FRAME')) {
+                card.setAttribute(YT_CHAT_CARD_ATTR, '1');
+                break;
+              }
+            }
+          }
+        });
+      }
       return;
     }
 
@@ -497,6 +523,8 @@
     document.querySelectorAll(`[${SKIP_SQUARE_ATTR}]`).forEach((el) => el.removeAttribute(SKIP_SQUARE_ATTR));
     document.querySelectorAll(`[${ROUND_TARGET_ATTR}]`).forEach((el) => el.removeAttribute(ROUND_TARGET_ATTR));
     document.querySelectorAll(`[${ROUND_CIRCLE_ATTR}]`).forEach((el) => el.removeAttribute(ROUND_CIRCLE_ATTR));
+    document.querySelectorAll(`[${YT_CHAT_CARD_ATTR}]`).forEach((el) => el.removeAttribute(YT_CHAT_CARD_ATTR));
+    document.querySelectorAll(`[${YT_CHAT_BTN_ATTR}]`).forEach((el) => el.removeAttribute(YT_CHAT_BTN_ATTR));
     trackedShadows.forEach((sr) => {
       sr.querySelectorAll('style[data-edge-shadow-style="1"]').forEach((s) => s.remove());
       sr.querySelectorAll(`[${SURFACE_ATTR}],[${GEMINI_GLOW_ATTR}],[${GEMINI_PSEUDO_ATTR}]`).forEach((el) => {

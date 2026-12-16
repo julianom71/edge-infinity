@@ -984,18 +984,99 @@ html[data-edge-web-backdrop="oled"] ytmusic-detail-header-renderer yt-icon-butto
   box-sizing: border-box !important;
 }
 
-html[data-edge-web-backdrop] yt-icon-button button#button,
-html[data-edge-web-backdrop] yt-icon-button button#button:hover,
-html[data-edge-web-backdrop] tp-yt-paper-icon-button button,
-html[data-edge-web-backdrop] tp-yt-paper-icon-button button:hover,
+/* Strictly scoped inner button reset ONLY for YouTube Music album/player/toggle circles & YouTube Live Chat/Hamburger — NEVER overrides Notification Bell or other topbar buttons! */
+html[data-edge-web-backdrop] ytmusic-responsive-header-renderer yt-icon-button button#button,
+html[data-edge-web-backdrop] ytmusic-responsive-header-renderer yt-icon-button button#button:hover,
+html[data-edge-web-backdrop] ytmusic-detail-header-renderer yt-icon-button button#button,
+html[data-edge-web-backdrop] ytmusic-detail-header-renderer yt-icon-button button#button:hover,
+html[data-edge-web-backdrop] ytmusic-player-bar yt-icon-button button#button,
+html[data-edge-web-backdrop] ytmusic-player-bar yt-icon-button button#button:hover,
+html[data-edge-web-backdrop] ytmusic-player-bar tp-yt-paper-icon-button button,
+html[data-edge-web-backdrop] ytmusic-player-bar tp-yt-paper-icon-button button:hover,
+html[data-edge-web-backdrop] ytmusic-responsive-header-renderer tp-yt-paper-icon-button button,
+html[data-edge-web-backdrop] ytmusic-responsive-header-renderer tp-yt-paper-icon-button button:hover,
+html[data-edge-web-backdrop] ytmusic-detail-header-renderer tp-yt-paper-icon-button button,
+html[data-edge-web-backdrop] ytmusic-detail-header-renderer tp-yt-paper-icon-button button:hover,
 html[data-edge-web-backdrop] ytmusic-toggle-button-renderer button,
-html[data-edge-web-backdrop] ytmusic-toggle-button-renderer button:hover {
+html[data-edge-web-backdrop] ytmusic-toggle-button-renderer button:hover,
+html[data-edge-web-backdrop] ytd-masthead #guide-button button#button,
+html[data-edge-web-backdrop] ytd-masthead #guide-button button#button:hover {
   background: transparent !important;
   background-color: transparent !important;
   border: none !important;
   border-radius: 50% !important;
   box-shadow: none !important;
   animation: none !important;
+}
+
+/* YouTube Hamburger Menu (☰) & Notification Bell (🔔 9+): zero grey hover circle, crisp circular Galaxy Orbit */
+html[data-edge-web-backdrop] ytd-masthead #guide-button yt-interaction,
+html[data-edge-web-backdrop] ytd-masthead #guide-button .yt-spec-touch-feedback-shape__fill,
+html[data-edge-web-backdrop] ytd-notification-topbar-button-renderer yt-interaction,
+html[data-edge-web-backdrop] ytd-notification-topbar-button-renderer .yt-spec-touch-feedback-shape__fill {
+  background: transparent !important;
+  opacity: 0 !important;
+}
+
+html[data-edge-web-backdrop] ytd-masthead #guide-button yt-icon-button {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop] ytd-masthead #guide-button yt-icon-button:hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(135deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 9px rgba(0, 229, 255, 0.25) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-masthead #guide-button yt-icon-button:hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    conic-gradient(from var(--edge-angle), #0a0616 0deg, #1d113d 65deg, #4d7cfe 135deg, #00e5ff 185deg, #b845ff 238deg, #ff2e93 290deg, #1d113d 338deg, #0a0616 360deg) border-box !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 11px rgba(0, 229, 255, 0.28) !important;
+  animation: edgeGalaxyOrbit 2.0s linear infinite !important;
+}
+
+html[data-edge-web-backdrop="oled"] ytd-notification-topbar-button-renderer .yt-spec-icon-badge-shape__badge {
+  border-color: #000000 !important;
+}
+
+/* YouTube Collapsed Live Chat Teaser Card ("Chat ao vivo" / "Abrir painel") — Pure OLED + bright button + Infinity border */
+html[data-edge-web-backdrop="oled"] [data-edge-yt-chat-card="1"],
+html[data-edge-web-backdrop="oled"] ytd-live-chat-frame[collapsed],
+html[data-edge-web-backdrop="oled"] ytd-live-chat-frame #teaser {
+  background: #050508 !important;
+  background-color: #050508 !important;
+  background-image: none !important;
+  border: 1px solid #1e1e28 !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop="oled"] [data-edge-yt-chat-btn="1"] {
+  background:
+    linear-gradient(#050508, #050508) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  color: #f4f6fc !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.16) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-yt-chat-btn="1"]:hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    conic-gradient(from var(--edge-angle), #0a0616 0deg, #1d113d 65deg, #4d7cfe 135deg, #00e5ff 185deg, #b845ff 238deg, #ff2e93 290deg, #1d113d 338deg, #0a0616 360deg) border-box !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 11px rgba(0, 229, 255, 0.28) !important;
+  animation: edgeGalaxyOrbit 2.0s linear infinite !important;
 }
 
 /* Classic PHP/Gazelle/forum menu links & dark-button links (e.g. BJ-Share) */
