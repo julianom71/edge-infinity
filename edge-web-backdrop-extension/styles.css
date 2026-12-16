@@ -707,7 +707,8 @@ html[data-edge-web-backdrop][data-edge-host="gemini"] .side-nav-entry-button:hov
  * (YouTube, Gmail, Google, YouTube Music & Universal Sites — NEVER split/square)
  * ---------------------------------------------------------------------------- */
 
-/* Universal standalone search boxes ONLY on generic sites */
+/* Universal standalone search boxes & detected top search inputs on generic sites (e.g. BJ-Share, forums) */
+html[data-edge-web-backdrop][data-edge-host="universal"] [data-edge-infinity-input="1"],
 html[data-edge-web-backdrop][data-edge-host="universal"] input[type="search"],
 html[data-edge-web-backdrop][data-edge-host="universal"] input[role="searchbox"],
 html[data-edge-web-backdrop][data-edge-host="universal"] [role="search"] input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
@@ -723,6 +724,28 @@ html[data-edge-web-backdrop][data-edge-host="universal"] input[aria-label*="Sear
   color: #f3f3f3 !important;
   box-sizing: border-box !important;
   box-shadow: 0 0 8px rgba(77, 124, 254, 0.16) !important;
+}
+
+/* Classic PHP/Gazelle/forum menu links & dark-button links (e.g. BJ-Share) */
+html[data-edge-web-backdrop][data-edge-host="universal"] [data-edge-infinity-hover="1"] {
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #menu,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #userinfo,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #userinfo_stats,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #userinfo_minor,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #footer,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .alertbar,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .box,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .box .head,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .box .pad {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+  border-color: #181822 !important;
 }
 
 /* Keep ALL inner inputs, forms & buttons inside Google, Gmail, YouTube & YT Music search ovals completely clean (ZERO inner box, ZERO vertical divider) */
@@ -1128,6 +1151,7 @@ html[data-edge-web-backdrop] input[type="submit"]:hover,
 html[data-edge-web-backdrop] input[type="button"]:hover,
 html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) nav a:not(#logo):not([aria-label*="Início"]):not([aria-label*="Home"]):hover,
 html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) aside a:not(#logo):hover,
+html[data-edge-web-backdrop][data-edge-host="universal"] [data-edge-infinity-hover="1"]:hover,
 html[data-edge-web-backdrop][data-edge-host="universal"] header a:not([href="/"]):hover,
 html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):hover {
   background:
@@ -1155,6 +1179,9 @@ html[data-edge-web-backdrop][data-edge-host="universal"] header a:not([href="/"]
 }
 
 /* 360° Galaxy Orbit animation on ANY hovered/focused gradient element across EVERY site */
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] [data-edge-infinity-input="1"]:hover,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] [data-edge-infinity-input="1"]:focus,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] [data-edge-infinity-hover="1"]:hover,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[type="search"]:hover,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[type="search"]:focus,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[role="searchbox"]:hover,

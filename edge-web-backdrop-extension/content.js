@@ -12,6 +12,8 @@
   const GEMINI_PILL_ATTR = 'data-edge-gemini-pill';
   const GEMINI_GLOW_ATTR = 'data-edge-gemini-glow';
   const GMAIL_ICON_ATTR = 'data-edge-gmail-icon';
+  const UNIV_INPUT_ATTR = 'data-edge-infinity-input';
+  const UNIV_HOVER_ATTR = 'data-edge-infinity-hover';
 
   const HOST = (location.hostname || '').toLowerCase();
   const PATH = (location.pathname || '').toLowerCase();
@@ -216,17 +218,18 @@
     // 4. Skip generic surface scanner on YouTube & YouTube Music (fully styled via dedicated CSS).
     if (IS_YOUTUBE || IS_YT_MUSIC) return;
 
-    // 4. Universal surface & interactive pill scanner across Google and ALL other websites
+    // 5. Universal surface, search input & menu/button scanner across Google and ALL other websites
     const MEDIA_SKIP =
       'picture, figure, .html5-video-player, [class*="thumbnail" i], [class*="overlay" i], ' +
       '[class*="poster" i], [class*="artwork" i], [class*="cover" i], [class*="player" i]';
     const sel =
-      'div, nav, aside, section, article, main, header, footer, ul, form, dialog, ' +
+      'div, nav, aside, section, article, main, header, footer, ul, li, form, dialog, ' +
+      'table, thead, tbody, tr, td, th, ' +
       '[role="dialog"], [role="menu"], [role="listbox"], [role="navigation"], [role="complementary"], ' +
-      'button, a, input[type="submit"]';
+      'button, a, input[type="submit"], input[type="text"], input[type="search"]';
     const nodes = rootNode.querySelectorAll(sel);
 
-    for (let i = 0; i < nodes.length && i < 1200; i++) {
+    for (let i = 0; i < nodes.length && i < 1800; i++) {
       const el = nodes[i];
       if (el.shadowRoot) scanElements(el.shadowRoot, isLightSite);
 
@@ -234,7 +237,7 @@
       if (tag === 'VIDEO' || tag === 'IMG' || tag === 'SVG' || tag === 'CANVAS') continue;
 
       const rect = el.getBoundingClientRect();
-      if (rect.width < 20 || rect.height < 18) continue;
+      if (rect.width < 18 || rect.height < 16) continue;
 
       const role = el.getAttribute('role') || '';
       const isFloating =
@@ -246,12 +249,33 @@
         el.classList.contains('UUbT9') ||
         el.classList.contains('OBMEnb');
 
+      // Universal text/search inputs in headers or search bars (e.g., BJ-Share #searchbars inputs)
+      if (!IS_GOOGLE && tag === 'INPUT' && (el.type === 'text' || el.type === 'search') && !el.hasAttribute(UNIV_INPUT_ATTR)) {
+        const inSearchOrTop =
+          rect.top <= 340 ||
+          !!el.closest('form[role="search"], #searchbars, [id*="search" i], [class*="search" i], header, nav');
+        if (inSearchOrTop && rect.width >= 60 && rect.width <= 520 && rect.height >= 20 && rect.height <= 54) {
+          el.setAttribute(UNIV_INPUT_ATTR, '1');
+        }
+        continue;
+      }
+
+      // Universal menu links & button-styled <a> links (e.g., BJ-Share #menu a, << Anterior / Próximo >>)
+      if (!IS_GOOGLE && tag === 'A' && !el.hasAttribute(UNIV_HOVER_ATTR)) {
+        const inMenu = !!el.closest('#menu, #userinfo, .menu, [id*="menu" i], [class*="menu" i], nav, header');
+        const csA = getComputedStyle(el);
+        const hasBgBtn = isDarkNeutral(parseRgba(csA.backgroundColor), 84) && rect.height >= 20 && rect.height <= 50 && rect.width >= 36 && rect.width <= 260;
+        if ((inMenu && rect.width >= 24 && rect.width <= 260 && rect.height >= 18 && rect.height <= 52) || hasBgBtn) {
+          el.setAttribute(UNIV_HOVER_ATTR, '1');
+        }
+      }
+
       if (!el.hasAttribute(SURFACE_ATTR) && !el.hasAttribute(FLOAT_ATTR) && tag !== 'BUTTON' && tag !== 'A' && tag !== 'INPUT') {
         if (!isFloating && el.closest && el.closest(MEDIA_SKIP)) continue;
 
         const isContainer =
           isFloating ||
-          (rect.width >= 160 && rect.height >= 48) ||
+          (rect.width >= 100 && rect.height >= 22) ||
           (rect.left <= 24 && rect.width <= 260 && rect.height >= vh * 0.35) ||
           (rect.width >= vw * 0.5 && rect.bottom >= vh - 20 && rect.height <= 220);
 
@@ -259,10 +283,10 @@
           const cs = getComputedStyle(el);
           // Never paint over absolute overlays (often cover art/video scrims) unless floating menu/dialog
           if (!isFloating && cs.position === 'absolute') continue;
-          // Skip elements with background images (photos, banners, gradients)
+          // Skip elements with background images (photos, banners)
           if (cs.backgroundImage === 'none' || isFloating) {
             const c = parseRgba(cs.backgroundColor);
-            const matchDark = isDarkNeutral(c, 76);
+            const matchDark = isDarkNeutral(c, 82);
             const matchLight = isLightSite && isLightNeutral(c);
             if (matchDark || matchLight || (IS_GOOGLE && isFloating)) {
               if (isFloating) {
@@ -301,6 +325,8 @@
     document.querySelectorAll(`[${GEMINI_PILL_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_PILL_ATTR));
     document.querySelectorAll(`[${GEMINI_GLOW_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_GLOW_ATTR));
     document.querySelectorAll(`[${GMAIL_ICON_ATTR}]`).forEach((el) => el.removeAttribute(GMAIL_ICON_ATTR));
+    document.querySelectorAll(`[${UNIV_INPUT_ATTR}]`).forEach((el) => el.removeAttribute(UNIV_INPUT_ATTR));
+    document.querySelectorAll(`[${UNIV_HOVER_ATTR}]`).forEach((el) => el.removeAttribute(UNIV_HOVER_ATTR));
   }
 
   function runScan() {
