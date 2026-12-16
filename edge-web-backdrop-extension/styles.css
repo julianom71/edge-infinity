@@ -734,6 +734,17 @@ html[data-edge-web-backdrop][data-edge-host="universal"] [data-edge-infinity-hov
 }
 
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #menu,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #menu ul,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #menu li,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #menu ul ul,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #menu ul ul li,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .menu ul,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .menu li,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] nav ul ul,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] nav ul ul li,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .dropdown-menu,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .submenu,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .sub-menu,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #userinfo,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #userinfo_stats,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #userinfo_minor,
@@ -746,6 +757,15 @@ html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .box .pad {
   background-color: #000000 !important;
   background-image: none !important;
   border-color: #181822 !important;
+}
+
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #menu a,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .dropdown-menu a {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  box-sizing: border-box !important;
 }
 
 /* Keep ALL inner inputs, forms & buttons inside Google, Gmail, YouTube & YT Music search ovals completely clean (ZERO inner box, ZERO vertical divider) */
@@ -1151,6 +1171,8 @@ html[data-edge-web-backdrop] input[type="submit"]:hover,
 html[data-edge-web-backdrop] input[type="button"]:hover,
 html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) nav a:not(#logo):not([aria-label*="Início"]):not([aria-label*="Home"]):hover,
 html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) aside a:not(#logo):hover,
+html[data-edge-web-backdrop][data-edge-host="universal"] #menu a:hover,
+html[data-edge-web-backdrop][data-edge-host="universal"] .dropdown-menu a:hover,
 html[data-edge-web-backdrop][data-edge-host="universal"] [data-edge-infinity-hover="1"]:hover,
 html[data-edge-web-backdrop][data-edge-host="universal"] header a:not([href="/"]):hover,
 html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):hover {
@@ -1179,6 +1201,8 @@ html[data-edge-web-backdrop][data-edge-host="universal"] header a:not([href="/"]
 }
 
 /* 360° Galaxy Orbit animation on ANY hovered/focused gradient element across EVERY site */
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] #menu a:hover,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] .dropdown-menu a:hover,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] [data-edge-infinity-input="1"]:hover,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] [data-edge-infinity-input="1"]:focus,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] [data-edge-infinity-hover="1"]:hover,
