@@ -301,12 +301,11 @@
         el.classList.contains('UUbT9') ||
         el.classList.contains('OBMEnb');
 
-      // Universal text/search inputs in headers or search bars (e.g., BJ-Share #searchbars inputs)
+      // Universal top-header search inputs ONLY (never page filter forms / tables like Pesquisa / Tags)
       if (!IS_GOOGLE && tag === 'INPUT' && (el.type === 'text' || el.type === 'search') && !el.hasAttribute(UNIV_INPUT_ATTR)) {
-        const inSearchOrTop =
-          rect.top <= 340 ||
-          !!el.closest('form[role="search"], #searchbars, [id*="search" i], [class*="search" i], header, nav');
-        if (inSearchOrTop && rect.width >= 60 && rect.width <= 520 && rect.height >= 20 && rect.height <= 54) {
+        const inPageForm = !!el.closest('table, .filter_torrents, .search_form, main form, article form');
+        const inHeaderSearch = !inPageForm && !!el.closest('form[role="search"], #searchbars, header, nav');
+        if (inHeaderSearch && rect.width >= 60 && rect.width <= 520 && rect.height >= 20 && rect.height <= 54) {
           el.setAttribute(UNIV_INPUT_ATTR, '1');
         }
         continue;
@@ -327,7 +326,7 @@
 
         const isContainer =
           isFloating ||
-          (rect.width >= 100 && rect.height >= 22) ||
+          (rect.width >= 32 && rect.height >= 18) ||
           (rect.left <= 24 && rect.width <= 260 && rect.height >= vh * 0.35) ||
           (rect.width >= vw * 0.5 && rect.bottom >= vh - 20 && rect.height <= 220);
 
@@ -335,10 +334,16 @@
           const cs = getComputedStyle(el);
           // Never paint over absolute overlays (often cover art/video scrims) unless floating menu/dialog
           if (!isFloating && cs.position === 'absolute') continue;
-          // Skip elements with background images (photos, banners)
-          if (cs.backgroundImage === 'none' || isFloating) {
+          // Skip elements with url() background images (photos, banners); allow solid colors & CSS gradients
+          const hasUrlBg = cs.backgroundImage && cs.backgroundImage.includes('url(');
+          if (!hasUrlBg || isFloating) {
             const c = parseRgba(cs.backgroundColor);
-            const matchDark = isDarkNeutral(c, 82);
+            const hi = c ? Math.max(c.r, c.g, c.b) : 0;
+            const lo = c ? Math.min(c.r, c.g, c.b) : 0;
+            const matchDark =
+              (c && c.a >= 0.35 && hi <= 92 && hi >= 8 && (hi - lo) <= 28) ||
+              (!isLightSite && c && c.a >= 0.04 && c.a <= 0.25 && lo >= 180 && (hi - lo) <= 24) ||
+              (!isLightSite && cs.backgroundImage && cs.backgroundImage.includes('gradient') && rect.height <= 96);
             const matchLight = isLightSite && isLightNeutral(c);
             if (matchDark || matchLight || (IS_GOOGLE && isFloating)) {
               if (isFloating) {

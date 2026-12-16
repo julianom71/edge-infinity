@@ -731,23 +731,29 @@ html[data-edge-web-backdrop][data-edge-host="gemini"] .side-nav-entry-button:hov
  * (YouTube, Gmail, Google, YouTube Music & Universal Sites — NEVER split/square)
  * ---------------------------------------------------------------------------- */
 
-/* Universal standalone search boxes & detected top search inputs on generic sites (e.g. BJ-Share, forums) */
-html[data-edge-web-backdrop][data-edge-host="universal"] [data-edge-infinity-input="1"],
-html[data-edge-web-backdrop][data-edge-host="universal"] input[type="search"],
-html[data-edge-web-backdrop][data-edge-host="universal"] input[role="searchbox"],
-html[data-edge-web-backdrop][data-edge-host="universal"] [role="search"] input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
-html[data-edge-web-backdrop][data-edge-host="universal"] input[placeholder*="Pesquis" i],
-html[data-edge-web-backdrop][data-edge-host="universal"] input[placeholder*="Search" i],
-html[data-edge-web-backdrop][data-edge-host="universal"] input[aria-label*="Pesquis" i],
-html[data-edge-web-backdrop][data-edge-host="universal"] input[aria-label*="Search" i] {
-  background:
-    linear-gradient(var(--edge-pill-bg, #050508), var(--edge-pill-bg, #050508)) padding-box,
-    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
-  border: 1px solid transparent !important;
-  border-radius: 999px !important;
-  color: #f3f3f3 !important;
+/* Universal sites (e.g. BJ-Share, forums): Pure OLED inputs & form controls at rest (ZERO unwanted idle neon clutter) */
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] [data-edge-infinity-input="1"],
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] input[type="text"],
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] input[type="search"],
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] input[type="password"],
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] input[type="email"],
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] input[type="number"],
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] input[type="url"],
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] input[role="searchbox"],
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] textarea,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] select,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] option,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] input[type="submit"],
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] input[type="button"],
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] input[type="reset"],
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] button {
+  background: #050508 !important;
+  background-color: #050508 !important;
+  background-image: none !important;
+  border: 1px solid #222230 !important;
+  color: #f1f1f1 !important;
   box-sizing: border-box !important;
-  box-shadow: 0 0 8px rgba(77, 124, 254, 0.16) !important;
+  box-shadow: none !important;
 }
 
 /* Classic PHP/Gazelle/forum menu links & dark-button links (e.g. BJ-Share) */
@@ -757,6 +763,14 @@ html[data-edge-web-backdrop][data-edge-host="universal"] [data-edge-infinity-hov
   box-sizing: border-box !important;
 }
 
+/* Preserve banner background-image on #header while eliminating its grey strip below the menu */
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #header {
+  background-color: #000000 !important;
+}
+
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #wrapper,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #content,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #alertbars,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #menu,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #menu ul,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #menu li,
@@ -770,13 +784,31 @@ html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .dropdown-menu,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .submenu,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .sub-menu,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #userinfo,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #userinfo_major,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #userinfo_stats,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #userinfo_minor,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] #footer,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .alertbar,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .box,
 html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .box .head,
-html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .box .pad {
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .box .pad,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .colhead,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .colhead_dark,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .rowa,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .rowb,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .filter_torrents,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .search_form,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .cat_list,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] .submit,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] table,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] thead,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] tbody,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] tfoot,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] tr,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] td,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] th,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] form,
+html[data-edge-web-backdrop="oled"][data-edge-host="universal"] fieldset {
   background: #000000 !important;
   background-color: #000000 !important;
   background-image: none !important;
@@ -1258,10 +1290,6 @@ html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[role="searchbox"]:focus,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] [role="search"] input:not([type="hidden"]):hover,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] [role="search"] input:not([type="hidden"]):focus,
-html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[placeholder*="Pesquis" i]:hover,
-html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[placeholder*="Pesquis" i]:focus,
-html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[placeholder*="Search" i]:hover,
-html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[placeholder*="Search" i]:focus,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .RNNXgb:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .RNNXgb:focus-within,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-searchbox.ytSearchboxComponentHost:hover,
