@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Edge Infinity",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Full OLED Black & Transparent Acrylic web theme with Infinity borders, hover 360° Galaxy Orbit, and gradient video bars.",
   "author": "Juliano Mendonça",
   "icons": {
@@ -11,7 +11,8 @@
     "128": "icons/icon128.png"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "activeTab"
   ],
   "action": {
     "default_title": "Edge Infinity",

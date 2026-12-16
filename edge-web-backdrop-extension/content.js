@@ -46,6 +46,9 @@
   const IS_YT_MUSIC = HOST === 'music.youtube.com';
   const IS_YOUTUBE = HOST === 'www.youtube.com' || HOST === 'm.youtube.com';
 
+  const CACHE_KEY = '__edge_infinity_cache';
+  let storedMode = 'default';
+  let excludedHosts = [];
   let currentMode = 'default';
   let scanTimer = null;
   const trackedShadows = new Set();
@@ -216,7 +219,7 @@
       for (let i = 0; i < nodes.length && i < 600; i++) {
         const el = nodes[i];
         if (el.shadowRoot) scanElements(el.shadowRoot, false);
-        const tag = el.tagName;
+        const tag = el.tagName.toUpperCase();
         const cs = getComputedStyle(el);
 
         if ((tag === 'BUTTON' || el.getAttribute('role') === 'button') && !el.hasAttribute(PILL_ATTR)) {
@@ -276,7 +279,7 @@
           if (currentMode === 'oled') ensureShadowOledStyle(el.shadowRoot);
           scanElements(el.shadowRoot, false);
         }
-        const tag = el.tagName;
+        const tag = el.tagName.toUpperCase();
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'META' || tag === 'HEAD' || tag === 'HTML' || tag === 'BR' || tag === 'PATH' || tag === 'G' || tag === 'DEFS' || tag === 'STOP') continue;
         if (el.hasAttribute(GEMINI_INPUT_ATTR)) continue;
         const rect = el.getBoundingClientRect();
@@ -450,7 +453,7 @@
       const el = nodes[i];
       if (el.shadowRoot) scanElements(el.shadowRoot, isLightSite);
 
-      const tag = el.tagName;
+      const tag = el.tagName.toUpperCase();
       if (tag === 'VIDEO' || tag === 'IMG' || tag === 'SVG' || tag === 'CANVAS') continue;
 
       const rect = el.getBoundingClientRect();
@@ -611,18 +614,83 @@
 
   tagHost();
 
-  if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-    chrome.storage.local.get({ mode: 'default', anim: true }, (res) => {
-      applyMode(res.mode);
-      applyAnim(res.anim);
-    });
+  function isExcluded() {
+    return excludedHosts.indexOf(HOST) !== -1;
+  }
 
-    chrome.storage.onChanged.addListener((changes, area) => {
-      if (area === 'local') {
-        if (changes.mode) applyMode(changes.mode.newValue);
-        if (changes.anim) applyAnim(changes.anim.newValue);
-      }
-    });
+  function effectiveMode() {
+    return isExcluded() ? 'default' : storedMode;
+  }
+
+  // Cache the last state in the page's localStorage so the theme can be applied
+  // synchronously at document_start (avoids a white flash while chrome.storage loads).
+  function readCache() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const c = JSON.parse(raw);
+      return c && typeof c === 'object' ? c : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeCache() {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ mode: effectiveMode(), anim: currentAnim }));
+    } catch (e) {}
+  }
+
+  let currentAnim = true;
+
+  function applyState(res) {
+    if (res.mode !== undefined) storedMode = res.mode;
+    if (Array.isArray(res.excluded)) excludedHosts = res.excluded;
+    if (res.anim !== undefined) currentAnim = res.anim !== false;
+    applyMode(effectiveMode());
+    applyAnim(currentAnim);
+    writeCache();
+  }
+
+  // After the extension is updated/reloaded, old content scripts lose their context.
+  function extensionAlive() {
+    try {
+      return !!(typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  const cached = readCache();
+  if (cached) {
+    if (cached.mode === 'oled' || cached.mode === 'acrylic') {
+      storedMode = cached.mode;
+      currentAnim = cached.anim !== false;
+      applyMode(storedMode);
+      applyAnim(currentAnim);
+    }
+  }
+
+  try {
+    if (extensionAlive() && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.get({ mode: 'default', anim: true, excluded: [] }, (res) => {
+        if (!extensionAlive() || chrome.runtime.lastError) return;
+        applyState(res);
+      });
+
+      chrome.storage.onChanged.addListener((changes, area) => {
+        try {
+          if (!extensionAlive() || area !== 'local') return;
+          const patch = {};
+          if (changes.mode) patch.mode = changes.mode.newValue;
+          if (changes.anim) patch.anim = changes.anim.newValue;
+          if (changes.excluded) patch.excluded = changes.excluded.newValue || [];
+          applyState(patch);
+        } catch (e) {}
+      });
+    }
+  } catch (e) {
+    // Extension context invalidated (extension was updated/reloaded): stay inert.
   }
 
   if (document.readyState === 'loading') {
