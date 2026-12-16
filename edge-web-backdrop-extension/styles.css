@@ -808,6 +808,40 @@ html[data-edge-web-backdrop] [data-edge-round-target="1"] {
   box-sizing: border-box !important;
 }
 
+html[data-edge-web-backdrop] [data-edge-round-circle="1"],
+html[data-edge-web-backdrop] [data-edge-round-circle="1"]:hover {
+  border-radius: 50% !important;
+}
+
+/* YouTube Music album/playlist header circular action buttons (Bookmark/Save, 3-dots, etc.) — Pure OLED + strictly circular */
+html[data-edge-web-backdrop="oled"] ytmusic-responsive-header-renderer yt-button-renderer button,
+html[data-edge-web-backdrop="oled"] ytmusic-responsive-header-renderer ytmusic-toggle-button-renderer,
+html[data-edge-web-backdrop="oled"] ytmusic-responsive-header-renderer ytmusic-menu-renderer tp-yt-paper-icon-button,
+html[data-edge-web-backdrop="oled"] ytmusic-responsive-header-renderer yt-icon-button,
+html[data-edge-web-backdrop="oled"] ytmusic-detail-header-renderer ytmusic-toggle-button-renderer,
+html[data-edge-web-backdrop="oled"] ytmusic-detail-header-renderer ytmusic-menu-renderer tp-yt-paper-icon-button,
+html[data-edge-web-backdrop="oled"] ytmusic-detail-header-renderer yt-icon-button {
+  background: #050508 !important;
+  background-color: #050508 !important;
+  border: 1px solid #1e1e28 !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop] yt-icon-button button#button,
+html[data-edge-web-backdrop] yt-icon-button button#button:hover,
+html[data-edge-web-backdrop] tp-yt-paper-icon-button button,
+html[data-edge-web-backdrop] tp-yt-paper-icon-button button:hover,
+html[data-edge-web-backdrop] ytmusic-toggle-button-renderer button,
+html[data-edge-web-backdrop] ytmusic-toggle-button-renderer button:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
 /* Classic PHP/Gazelle/forum menu links & dark-button links (e.g. BJ-Share) */
 html[data-edge-web-backdrop][data-edge-host="universal"] [data-edge-infinity-hover="1"] {
   border: 1px solid transparent !important;
@@ -1376,8 +1410,13 @@ html[data-edge-web-backdrop] [role="tab"]:hover,
 html[data-edge-web-backdrop] [role="treeitem"]:hover,
 html[data-edge-web-backdrop] [data-edge-round-target="1"]:hover,
 html[data-edge-web-backdrop] [data-edge-skip-square="1"]:hover [data-edge-round-target="1"],
-html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) a[role="button"]:not(.ytp-button):not([class*="ytp-"]):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover,
-html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) [role="button"]:not(.ytp-button):not([class*="ytp-"]):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer):not(ytmusic-play-button-renderer *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover,
+html[data-edge-web-backdrop] [data-edge-round-target="1"]:has([data-edge-skip-square="1"]:hover),
+html[data-edge-web-backdrop] ytmusic-responsive-header-renderer ytmusic-toggle-button-renderer:hover,
+html[data-edge-web-backdrop] ytmusic-responsive-header-renderer ytmusic-menu-renderer tp-yt-paper-icon-button:hover,
+html[data-edge-web-backdrop] ytmusic-detail-header-renderer ytmusic-toggle-button-renderer:hover,
+html[data-edge-web-backdrop] ytmusic-detail-header-renderer ytmusic-menu-renderer tp-yt-paper-icon-button:hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) a[role="button"]:not(.ytp-button):not([class*="ytp-"]):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(yt-icon-button *):not(tp-yt-paper-icon-button *):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) [role="button"]:not(.ytp-button):not([class*="ytp-"]):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(yt-icon-button *):not(tp-yt-paper-icon-button *):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer):not(ytmusic-play-button-renderer *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover,
 html[data-edge-web-backdrop] input[type="submit"]:hover,
 html[data-edge-web-backdrop] input[type="button"]:hover,
 html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) nav a:not(#logo):not([aria-label*="Início"]):not([aria-label*="Home"]):hover,
@@ -1394,7 +1433,7 @@ html[data-edge-web-backdrop] yt-reaction-control-panel-button-view-model button:
 html[data-edge-web-backdrop] yt-live-chat-reaction-control-panel-overlay-view-model button:hover,
 html[data-edge-web-backdrop] yt-live-chat-message-input-renderer #input-container:hover,
 html[data-edge-web-backdrop] yt-live-chat-message-input-renderer #input-container:focus-within,
-html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(yt-icon-button > button):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer *):not(ytmusic-two-row-item-renderer .image-wrapper *):not(ytmusic-two-row-item-renderer .menu *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover {
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(yt-icon-button button):not(tp-yt-paper-icon-button button):not(ytmusic-toggle-button-renderer button):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer *):not(ytmusic-two-row-item-renderer .image-wrapper *):not(ytmusic-two-row-item-renderer .menu *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover {
   background:
     linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
     linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
@@ -1504,8 +1543,13 @@ html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="submit"]:
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="button"]:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-round-target="1"]:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-skip-square="1"]:hover [data-edge-round-target="1"],
-html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] a[role="button"]:not(.ytp-button):not([class*="ytp-"]):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover,
-html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] [role="button"]:not(.ytp-button):not([class*="ytp-"]):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer):not(ytmusic-play-button-renderer *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-round-target="1"]:has([data-edge-skip-square="1"]:hover),
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-responsive-header-renderer ytmusic-toggle-button-renderer:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-responsive-header-renderer ytmusic-menu-renderer tp-yt-paper-icon-button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-detail-header-renderer ytmusic-toggle-button-renderer:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-detail-header-renderer ytmusic-menu-renderer tp-yt-paper-icon-button:hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] a[role="button"]:not(.ytp-button):not([class*="ytp-"]):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(yt-icon-button *):not(tp-yt-paper-icon-button *):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] [role="button"]:not(.ytp-button):not([class*="ytp-"]):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(yt-icon-button *):not(tp-yt-paper-icon-button *):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer):not(ytmusic-play-button-renderer *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-guide-entry-renderer:hover tp-yt-paper-item,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-guide-entry-renderer:hover tp-yt-paper-item,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-mini-guide-entry-renderer:hover,
@@ -1536,7 +1580,7 @@ html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-reaction-control-p
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-live-chat-reaction-control-panel-overlay-view-model button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-live-chat-message-input-renderer #input-container:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-live-chat-message-input-renderer #input-container:focus-within,
-html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(yt-icon-button > button):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer *):not(ytmusic-two-row-item-renderer .image-wrapper *):not(ytmusic-two-row-item-renderer .menu *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):not([data-edge-skip-square="1"]):not([data-edge-no-fx="1"]):not(:has(button)):not(:has([role="button"])):not(yt-icon-button button):not(tp-yt-paper-icon-button button):not(ytmusic-toggle-button-renderer button):not(ytmusic-item-thumbnail-overlay-renderer *):not(ytmusic-play-button-renderer *):not(ytmusic-two-row-item-renderer .image-wrapper *):not(ytmusic-two-row-item-renderer .menu *):not(ytmusic-player-bar *):not(.html5-video-player *):not(ytd-thumbnail *):hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #description.ytd-watch-metadata:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-playlist-panel-renderer > #container:hover,

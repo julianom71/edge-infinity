@@ -18,6 +18,7 @@
   const NO_FX_ATTR = 'data-edge-no-fx';
   const SKIP_SQUARE_ATTR = 'data-edge-skip-square';
   const ROUND_TARGET_ATTR = 'data-edge-round-target';
+  const ROUND_CIRCLE_ATTR = 'data-edge-round-circle';
 
   const MEDIA_FX_SKIP =
     '.html5-video-player, ytmusic-item-thumbnail-overlay-renderer, ytmusic-play-button-renderer, ' +
@@ -123,6 +124,7 @@
     const cs = getComputedStyle(el);
 
     if (!isRoundedRadius(cs, rect)) {
+      // 2a. Pattern A (e.g. WhatsApp mic): square outer wrapper containing a rounded inner element
       const kids = el.querySelectorAll('button, [role="button"], div, span, a');
       for (let i = 0; i < kids.length && i < 24; i++) {
         const k = kids[i];
@@ -135,6 +137,33 @@
           k.setAttribute(ROUND_TARGET_ATTR, '1');
           return;
         }
+      }
+
+      // 2b. Pattern B (e.g. YouTube Music Bookmark/3-dots, YouTube Live Chat $/Heart, yt-icon-button):
+      //     square inner <button> sitting inside a rounded/circular outer button container
+      let p = el.parentElement;
+      for (let depth = 0; depth < 4 && p && p !== document.body; depth++, p = p.parentElement) {
+        const pr = p.getBoundingClientRect();
+        if (pr.width < 26 || pr.height < 26 || pr.width > 88 || pr.height > 88) continue;
+        const pcs = getComputedStyle(p);
+        const pTag = p.tagName;
+        const isCircularHost =
+          pTag === 'YT-ICON-BUTTON' ||
+          pTag === 'TP-YT-PAPER-ICON-BUTTON' ||
+          pTag === 'YTMUSIC-TOGGLE-BUTTON-RENDERER' ||
+          pTag === 'YT-LIVE-CHAT-ICON-TOGGLE-BUTTON-RENDERER' ||
+          isRoundedRadius(pcs, pr);
+        if (isCircularHost && Math.abs(pr.width - pr.height) <= 12) {
+          el.setAttribute(SKIP_SQUARE_ATTR, '1');
+          p.setAttribute(ROUND_TARGET_ATTR, '1');
+          p.setAttribute(ROUND_CIRCLE_ATTR, '1');
+          return;
+        }
+      }
+
+      // 2c. Standalone small icon-only square button (e.g. 24..48px icon button with no text) -> make circle!
+      if (rect.width <= 48 && rect.height <= 48 && Math.abs(rect.width - rect.height) <= 8 && (el.textContent || '').trim().length === 0 && el.querySelector('svg, yt-icon, tp-yt-iron-icon, img')) {
+        el.setAttribute(ROUND_CIRCLE_ATTR, '1');
       }
     } else {
       // If el itself is rounded, ensure no tight square outer button/[role="button"] wrapper draws a square around it
@@ -467,6 +496,7 @@
     document.querySelectorAll(`[${NO_FX_ATTR}]`).forEach((el) => el.removeAttribute(NO_FX_ATTR));
     document.querySelectorAll(`[${SKIP_SQUARE_ATTR}]`).forEach((el) => el.removeAttribute(SKIP_SQUARE_ATTR));
     document.querySelectorAll(`[${ROUND_TARGET_ATTR}]`).forEach((el) => el.removeAttribute(ROUND_TARGET_ATTR));
+    document.querySelectorAll(`[${ROUND_CIRCLE_ATTR}]`).forEach((el) => el.removeAttribute(ROUND_CIRCLE_ATTR));
     trackedShadows.forEach((sr) => {
       sr.querySelectorAll('style[data-edge-shadow-style="1"]').forEach((s) => s.remove());
       sr.querySelectorAll(`[${SURFACE_ATTR}],[${GEMINI_GLOW_ATTR}],[${GEMINI_PSEUDO_ATTR}]`).forEach((el) => {
@@ -551,7 +581,7 @@
       if (currentMode !== 'oled' && currentMode !== 'acrylic') return;
       const target = e.target;
       if (!target || target.nodeType !== 1) return;
-      const btn = target.closest('button, [role="button"], a[role="button"]');
+      const btn = target.closest('button, [role="button"], a[role="button"], yt-icon-button, tp-yt-paper-icon-button');
       if (btn) inspectInteractiveEl(btn);
       if (target !== btn && target.parentElement && (target.parentElement.tagName === 'BUTTON' || target.parentElement.getAttribute('role') === 'button')) {
         inspectInteractiveEl(target);
