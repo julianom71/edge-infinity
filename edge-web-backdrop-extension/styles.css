@@ -974,7 +974,7 @@ html[data-edge-web-backdrop] dislike-button-view-model button {
   animation: none !important;
 }
 
-/* YouTube description box & playlist/mix panel */
+/* YouTube description box & playlist/mix panel (ONLY direct outer container — never inner video rows!) */
 html[data-edge-web-backdrop] ytd-watch-metadata #description-inner {
   background: transparent !important;
   border: none !important;
@@ -982,13 +982,53 @@ html[data-edge-web-backdrop] ytd-watch-metadata #description-inner {
 }
 
 html[data-edge-web-backdrop] #description.ytd-watch-metadata,
-html[data-edge-web-backdrop] ytd-playlist-panel-renderer #container {
+html[data-edge-web-backdrop] ytd-playlist-panel-renderer > #container {
   border: 1px solid transparent !important;
   background:
     linear-gradient(#050508, #050508) padding-box,
     linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
   border-radius: 12px !important;
   box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+/* Keep Mix/Playlist inner video rows pure OLED with clean inset hover (never overlapping outer border or clipping) */
+html[data-edge-web-backdrop="oled"] ytd-playlist-panel-video-renderer,
+html[data-edge-web-backdrop="oled"] ytd-playlist-panel-video-renderer #container {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-edge-web-backdrop="acrylic"] ytd-playlist-panel-video-renderer,
+html[data-edge-web-backdrop="acrylic"] ytd-playlist-panel-video-renderer #container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-edge-web-backdrop] ytd-playlist-panel-video-renderer {
+  margin: 2px 8px !important;
+  width: calc(100% - 16px) !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+html[data-edge-web-backdrop] ytd-playlist-panel-video-renderer[selected] {
+  background:
+    linear-gradient(#080912, #080912) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+}
+
+html[data-edge-web-backdrop] ytd-playlist-panel-video-renderer:hover {
+  background:
+    linear-gradient(#080912, #080912) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
 }
 
 /* ----------------------------------------------------------------------------
@@ -1104,7 +1144,32 @@ html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #voice-search-button 
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-button-renderer#voice-search-button button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-notification-topbar-button-renderer button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] button#avatar-btn:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-topbar-menu-button-renderer button#avatar-btn:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-settings-button button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #buttons ytd-button-renderer yt-button-shape button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-masthead .yt-spec-button-shape-next--tonal:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-masthead button[aria-label*="Criar"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-masthead button[aria-label*="Create"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #subscribe-button button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #sponsor-button button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-subscribe-button-renderer button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-subscribe-button-view-model button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-subscription-notification-toggle-button-renderer-next button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #actions ytd-button-renderer button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #actions yt-button-view-model button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #actions .yt-spec-button-shape-next--tonal:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #actions #button-shape button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-watch-metadata #actions button.yt-spec-button-shape-next:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-watch-metadata ytd-menu-renderer #button-shape button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-watch-metadata ytd-download-button-renderer button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-subscribe-button-renderer button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .FPdoLc input[type="submit"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .lJ9FBc input[type="submit"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input.gNO89b:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input.RNmpXc:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-playlist-panel-video-renderer:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-guide-entry-renderer[active]:hover tp-yt-paper-item,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-guide-entry-renderer[active]:hover tp-yt-paper-item,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-infinity-pill="1"]:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-infinity-circle="1"]:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="submit"]:hover,
@@ -1136,7 +1201,7 @@ html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim
 html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #description.ytd-watch-metadata:hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-playlist-panel-renderer #container:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-playlist-panel-renderer > #container:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-search-box .search-box:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-search-box .search-box:focus-within {
   background:
@@ -1159,6 +1224,20 @@ html[data-edge-web-backdrop] dislike-button-view-model button:hover {
 html[data-edge-web-backdrop] .html5-video-player button:hover,
 html[data-edge-web-backdrop] .RNNXgb input:hover,
 html[data-edge-web-backdrop] .RNNXgb input:focus,
+html[data-edge-web-backdrop] .RNNXgb [role="button"]:hover,
+html[data-edge-web-backdrop] .RNNXgb button:hover,
+html[data-edge-web-backdrop] .Umvnrc:hover,
+html[data-edge-web-backdrop] .XDyW0e:hover,
+html[data-edge-web-backdrop] .nDcEnd:hover,
+html[data-edge-web-backdrop] .gsst_a:hover,
+html[data-edge-web-backdrop] .gsst_b:hover,
+html[data-edge-web-backdrop] #gs_ok50:hover,
+html[data-edge-web-backdrop] ytd-searchbox a:hover,
+html[data-edge-web-backdrop] ytd-searchbox button:hover,
+html[data-edge-web-backdrop] ytd-searchbox [role="button"]:hover,
+html[data-edge-web-backdrop] yt-searchbox a:hover,
+html[data-edge-web-backdrop] yt-searchbox button:hover,
+html[data-edge-web-backdrop] yt-searchbox [role="button"]:hover,
 html[data-edge-web-backdrop] ytd-searchbox input:hover,
 html[data-edge-web-backdrop] ytd-searchbox input:focus,
 html[data-edge-web-backdrop] yt-searchbox input:hover,
