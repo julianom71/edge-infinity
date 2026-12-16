@@ -11,6 +11,7 @@
   const GEMINI_INPUT_ATTR = 'data-edge-gemini-input';
   const GEMINI_PILL_ATTR = 'data-edge-gemini-pill';
   const GEMINI_GLOW_ATTR = 'data-edge-gemini-glow';
+  const GMAIL_ICON_ATTR = 'data-edge-gmail-icon';
 
   const HOST = (location.hostname || '').toLowerCase();
   const PATH = (location.pathname || '').toLowerCase();
@@ -190,8 +191,26 @@
       return;
     }
 
-    // 4. Skip generic surface scanner on YouTube, YouTube Music & Gmail (fully styled via dedicated CSS).
-    if (IS_YOUTUBE || IS_YT_MUSIC || IS_GMAIL) return;
+    // 3.5. Dedicated right-side header & companion icon detector for Gmail (?, Settings, Gemini, 9-dots, side rail)
+    if (IS_GMAIL) {
+      const iconCandidates = rootNode.querySelectorAll('header a, header button, header [role="button"], .bAw [role="button"]');
+      for (let i = 0; i < iconCandidates.length && i < 120; i++) {
+        const el = iconCandidates[i];
+        if (el.hasAttribute(GMAIL_ICON_ATTR)) continue;
+        if (el.closest('form[role="search"], form#aso_search_form_anchor')) continue;
+        if (el.closest(`[${GMAIL_ICON_ATTR}]`)) continue;
+        // Skip logo link & profile avatar (already has its own circular Google One ring)
+        if (el.querySelector('img[src*="googleusercontent"], img[src*="logo"]')) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.width >= 26 && rect.width <= 56 && rect.height >= 26 && rect.height <= 56) {
+          el.setAttribute(GMAIL_ICON_ATTR, '1');
+        }
+      }
+      return;
+    }
+
+    // 4. Skip generic surface scanner on YouTube & YouTube Music (fully styled via dedicated CSS).
+    if (IS_YOUTUBE || IS_YT_MUSIC) return;
 
     // 4. Universal surface & interactive pill scanner across Google and ALL other websites
     const MEDIA_SKIP =
@@ -277,6 +296,7 @@
     document.querySelectorAll(`[${GEMINI_INPUT_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_INPUT_ATTR));
     document.querySelectorAll(`[${GEMINI_PILL_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_PILL_ATTR));
     document.querySelectorAll(`[${GEMINI_GLOW_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_GLOW_ATTR));
+    document.querySelectorAll(`[${GMAIL_ICON_ATTR}]`).forEach((el) => el.removeAttribute(GMAIL_ICON_ATTR));
   }
 
   function runScan() {

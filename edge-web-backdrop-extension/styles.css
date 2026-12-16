@@ -501,22 +501,25 @@ html[data-edge-web-backdrop][data-edge-host="gmail"] .aAy[aria-selected="true"]:
   background: linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) !important;
 }
 
-/* Gmail top-right header icons & right companion bar — clean circles, ZERO overlap */
-html[data-edge-web-backdrop][data-edge-host="gmail"] header a.gb_B,
-html[data-edge-web-backdrop][data-edge-host="gmail"] header button.gb_d,
-html[data-edge-web-backdrop][data-edge-host="gmail"] header a.gb_d,
-html[data-edge-web-backdrop][data-edge-host="gmail"] .bAw [role="button"] {
+/* Gmail top-right header icons (?, Settings, Gemini, 9-dots) & right companion bar — crisp 1px circular Galaxy Orbit on hover, ZERO overlap */
+html[data-edge-web-backdrop][data-edge-host="gmail"] [data-edge-gmail-icon="1"] {
+  border: 1px solid transparent !important;
   border-radius: 50% !important;
   box-sizing: border-box !important;
 }
 
-html[data-edge-web-backdrop][data-edge-host="gmail"] header a.gb_B:hover,
-html[data-edge-web-backdrop][data-edge-host="gmail"] header button.gb_d:hover,
-html[data-edge-web-backdrop][data-edge-host="gmail"] header a.gb_d:hover,
-html[data-edge-web-backdrop][data-edge-host="gmail"] .bAw [role="button"]:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
-  box-shadow: 0 0 0 1px rgba(77, 124, 254, 0.75), 0 0 8px rgba(0, 229, 255, 0.25) !important;
+html[data-edge-web-backdrop][data-edge-host="gmail"] [data-edge-gmail-icon="1"] * {
   border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gmail"] [data-edge-gmail-icon="1"]:hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(135deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 9px rgba(0, 229, 255, 0.25) !important;
 }
 
 /* ----------------------------------------------------------------------------
@@ -1153,6 +1156,7 @@ html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on
 html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .T-I.T-I-KE.L3:hover,
 html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .TO:hover,
 html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .aim:hover .TO,
+html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] [data-edge-gmail-icon="1"]:hover,
 html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] bard-sidenav button:hover,
 html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] bard-sidenav a:hover,
 html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] .conversation:hover,
