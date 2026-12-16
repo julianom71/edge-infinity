@@ -347,13 +347,170 @@ html[data-edge-web-backdrop="acrylic"] dialog {
 }
 
 /* ----------------------------------------------------------------------------
- * FIXED REFINED 1px INFINITY GRADIENT — SEARCH BARS (YOUTUBE, GOOGLE & ANY SITE)
+ * GMAIL DEDICATED FULL OLED (#000000) & ACRYLIC (ZERO WOOD/GREY BACKGROUND)
+ * ---------------------------------------------------------------------------- */
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] body,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] body.aAU,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .wl,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a98,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .bhZ,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .bkK,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .bkL,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .nH,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .aeH,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .aeF,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .aeJ,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .aeN,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .aKh,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .aKz,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .aAy,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .aKx,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .D.E.G-atb,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .G-atb,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .bAw,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .brC-aT5-aOt-Jw,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .aia,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .Cp,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] table.F,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] table.F tbody,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] tr.zA,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] tr.yO,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] tr.zE,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .xY,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .adn,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .gs,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .ii,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .hx,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .h7,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .M9,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .Am,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .gb_Pa,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .gb_Id,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .gb_yd,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .gb_xd,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] [role="main"],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] [role="banner"],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] [role="complementary"] {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] tr.zA {
+  border-bottom: 1px solid #14141c !important;
+  box-shadow: none !important;
+}
+
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] tr.zA:hover,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] tr.zA:hover .xY {
+  background: #08080f !important;
+  background-color: #08080f !important;
+}
+
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] tr.zA:hover {
+  box-shadow: inset 2px 0 0 #00e5ff !important;
+}
+
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .wl,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .bkK,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .bkL,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .nH,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .aeH,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .aeF,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .aeJ,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .aeN,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .aKh,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .D.E.G-atb,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .bAw,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .brC-aT5-aOt-Jw,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] table.F,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] tr.zA,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] tr.yO,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] tr.zE,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .xY,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] .gb_Pa,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] [role="main"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Gmail Compose ("Escrever") & Left Sidebar (active + hover matching YouTube) */
+html[data-edge-web-backdrop][data-edge-host="gmail"] .T-I.T-I-KE.L3 {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 16px !important;
+  color: #ffffff !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.20) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gmail"] .T-I.T-I-KE.L3::before {
+  filter: invert(1) brightness(1.8) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gmail"] .TO {
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+  margin-right: 8px !important;
+  background: transparent !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gmail"] .TO.nZ,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .aim.ain .TO {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.20) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gmail"] .TO:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .aim:hover .TO {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.20) !important;
+}
+
+/* Gmail active inbox tab ("Principal" / "Promoções") gradient underline */
+html[data-edge-web-backdrop][data-edge-host="gmail"] .aAy.aIf-aLe::before,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .aAy[aria-selected="true"]::before {
+  background: linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) !important;
+}
+
+/* Gmail top-right header icons & right companion bar — clean circles, ZERO overlap */
+html[data-edge-web-backdrop][data-edge-host="gmail"] header a.gb_B,
+html[data-edge-web-backdrop][data-edge-host="gmail"] header button.gb_d,
+html[data-edge-web-backdrop][data-edge-host="gmail"] header a.gb_d,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .bAw [role="button"] {
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gmail"] header a.gb_B:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"] header button.gb_d:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"] header a.gb_d:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"] .bAw [role="button"]:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 0 0 1px rgba(77, 124, 254, 0.75), 0 0 8px rgba(0, 229, 255, 0.25) !important;
+  border: none !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * FIXED REFINED 1px INFINITY GRADIENT — UNIFIED COMPLETE OVAL SEARCH BARS
+ * (YouTube, Gmail, Google, YouTube Music & Universal Sites — NEVER split/square)
  * ---------------------------------------------------------------------------- */
 
-/* Universal search boxes across any website (avoiding inner inputs of Google/YouTube/YTM) */
-html[data-edge-web-backdrop] input[type="search"],
-html[data-edge-web-backdrop] input[role="searchbox"],
-html[data-edge-web-backdrop] [role="search"] input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+/* Universal standalone search boxes ONLY on generic sites */
+html[data-edge-web-backdrop][data-edge-host="universal"] input[type="search"],
+html[data-edge-web-backdrop][data-edge-host="universal"] input[role="searchbox"],
+html[data-edge-web-backdrop][data-edge-host="universal"] [role="search"] input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
 html[data-edge-web-backdrop][data-edge-host="universal"] input[placeholder*="Pesquis" i],
 html[data-edge-web-backdrop][data-edge-host="universal"] input[placeholder*="Search" i],
 html[data-edge-web-backdrop][data-edge-host="universal"] input[aria-label*="Pesquis" i],
@@ -362,49 +519,50 @@ html[data-edge-web-backdrop][data-edge-host="universal"] input[aria-label*="Sear
     linear-gradient(var(--edge-pill-bg, #050508), var(--edge-pill-bg, #050508)) padding-box,
     linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
   border: 1px solid transparent !important;
+  border-radius: 999px !important;
   color: #f3f3f3 !important;
   box-sizing: border-box !important;
   box-shadow: 0 0 8px rgba(77, 124, 254, 0.16) !important;
 }
 
-/* Keep Google, YouTube & YouTube Music inner search inputs clean (parent carries the border) */
+/* Keep ALL inner inputs & buttons inside Google, Gmail, YouTube & YT Music search ovals completely clean */
 html[data-edge-web-backdrop] .RNNXgb input,
 html[data-edge-web-backdrop] ytd-searchbox input,
+html[data-edge-web-backdrop] yt-searchbox input,
+html[data-edge-web-backdrop] .ytSearchboxComponentInputBox,
 html[data-edge-web-backdrop] .ytSearchboxComponentInputBox input,
-html[data-edge-web-backdrop] ytmusic-search-box input {
+html[data-edge-web-backdrop] #container.ytd-searchbox,
+html[data-edge-web-backdrop] .ytSearchboxComponentSearchButton,
+html[data-edge-web-backdrop] button.ytSearchboxComponentSearchButton,
+html[data-edge-web-backdrop] #search-icon-legacy,
+html[data-edge-web-backdrop] ytmusic-search-box input,
+html[data-edge-web-backdrop][data-edge-host="gmail"] form[role="search"] input,
+html[data-edge-web-backdrop][data-edge-host="gmail"] form[role="search"] button,
+html[data-edge-web-backdrop][data-edge-host="gmail"] form[role="search"] div,
+html[data-edge-web-backdrop][data-edge-host="gmail"] form#aso_search_form_anchor input,
+html[data-edge-web-backdrop][data-edge-host="gmail"] form#aso_search_form_anchor button {
   background: transparent !important;
+  background-color: transparent !important;
   border: none !important;
   box-shadow: none !important;
 }
 
-/* OLED Search bar & topbar circular buttons (Google, YouTube, YouTube Music) */
+/* SINGLE UNBROKEN COMPLETE OVAL PILL: Google, Gmail, YouTube & YouTube Music
+   (No overflow:hidden so search suggestion dropdowns inside the form are never clipped!) */
 html[data-edge-web-backdrop="oled"] .RNNXgb,
-html[data-edge-web-backdrop="oled"] ytmusic-search-box .search-box {
+html[data-edge-web-backdrop="oled"] yt-searchbox.ytSearchboxComponentHost,
+html[data-edge-web-backdrop="oled"] .ytSearchboxComponentHost,
+html[data-edge-web-backdrop="oled"] ytd-searchbox #search-form,
+html[data-edge-web-backdrop="oled"] ytmusic-search-box .search-box,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] form[role="search"],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] form#aso_search_form_anchor {
   background:
     linear-gradient(#050508, #050508) padding-box,
     linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
   border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
   box-shadow: 0 0 10px rgba(77, 124, 254, 0.18) !important;
-}
-
-html[data-edge-web-backdrop="oled"] #container.ytd-searchbox,
-html[data-edge-web-backdrop="oled"] .ytSearchboxComponentInputBox {
-  background:
-    linear-gradient(#050508, #050508) padding-box,
-    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
-  border: 1px solid transparent !important;
-  border-right: none !important;
-  box-shadow: 0 0 8px rgba(0, 229, 255, 0.14) !important;
-}
-
-html[data-edge-web-backdrop="oled"] .ytSearchboxComponentSearchButton,
-html[data-edge-web-backdrop="oled"] button.ytSearchboxComponentSearchButton,
-html[data-edge-web-backdrop="oled"] #search-icon-legacy {
-  background:
-    linear-gradient(#050508, #050508) padding-box,
-    linear-gradient(90deg, #b845ff, #ff2e93) border-box !important;
-  border: 1px solid transparent !important;
-  box-shadow: 0 0 8px rgba(255, 46, 147, 0.14) !important;
 }
 
 html[data-edge-web-backdrop="oled"] #voice-search-button yt-button-shape button,
@@ -419,37 +577,22 @@ html[data-edge-web-backdrop="oled"] ytd-notification-topbar-button-renderer butt
   box-shadow: 0 0 8px rgba(77, 124, 254, 0.16) !important;
 }
 
-/* Acrylic Search bar & topbar circular buttons */
+/* Acrylic unified complete oval pill: Google, Gmail, YouTube & YouTube Music */
 html[data-edge-web-backdrop="acrylic"] .RNNXgb,
-html[data-edge-web-backdrop="acrylic"] ytmusic-search-box .search-box {
+html[data-edge-web-backdrop="acrylic"] yt-searchbox.ytSearchboxComponentHost,
+html[data-edge-web-backdrop="acrylic"] .ytSearchboxComponentHost,
+html[data-edge-web-backdrop="acrylic"] ytd-searchbox #search-form,
+html[data-edge-web-backdrop="acrylic"] ytmusic-search-box .search-box,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] form[role="search"],
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gmail"] form#aso_search_form_anchor {
   background:
     linear-gradient(rgba(10, 14, 24, 0.60), rgba(10, 14, 24, 0.60)) padding-box,
     linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
   border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
   backdrop-filter: blur(18px) !important;
   box-shadow: 0 0 12px rgba(77, 124, 254, 0.22) !important;
-}
-
-html[data-edge-web-backdrop="acrylic"] #container.ytd-searchbox,
-html[data-edge-web-backdrop="acrylic"] .ytSearchboxComponentInputBox {
-  background:
-    linear-gradient(rgba(12, 16, 28, 0.56), rgba(12, 16, 28, 0.56)) padding-box,
-    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
-  border: 1px solid transparent !important;
-  border-right: none !important;
-  backdrop-filter: blur(18px) !important;
-  box-shadow: 0 0 10px rgba(0, 229, 255, 0.18) !important;
-}
-
-html[data-edge-web-backdrop="acrylic"] .ytSearchboxComponentSearchButton,
-html[data-edge-web-backdrop="acrylic"] button.ytSearchboxComponentSearchButton,
-html[data-edge-web-backdrop="acrylic"] #search-icon-legacy {
-  background:
-    linear-gradient(rgba(12, 16, 28, 0.56), rgba(12, 16, 28, 0.56)) padding-box,
-    linear-gradient(90deg, #b845ff, #ff2e93) border-box !important;
-  border: 1px solid transparent !important;
-  backdrop-filter: blur(18px) !important;
-  box-shadow: 0 0 10px rgba(255, 46, 147, 0.18) !important;
 }
 
 html[data-edge-web-backdrop="acrylic"] #voice-search-button yt-button-shape button,
@@ -705,14 +848,14 @@ html[data-edge-web-backdrop] [role="menuitem"]:hover,
 html[data-edge-web-backdrop] [role="option"]:hover,
 html[data-edge-web-backdrop] [role="tab"]:hover,
 html[data-edge-web-backdrop] [role="treeitem"]:hover,
-html[data-edge-web-backdrop] a[role="button"]:hover,
-html[data-edge-web-backdrop] [role="button"]:not(.ytp-button):not([class*="ytp-"]):hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) a[role="button"]:hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) [role="button"]:not(.ytp-button):not([class*="ytp-"]):hover,
 html[data-edge-web-backdrop] input[type="submit"]:hover,
 html[data-edge-web-backdrop] input[type="button"]:hover,
-html[data-edge-web-backdrop] nav a:not(#logo):not([aria-label*="Início"]):not([aria-label*="Home"]):hover,
-html[data-edge-web-backdrop] aside a:not(#logo):hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) nav a:not(#logo):not([aria-label*="Início"]):not([aria-label*="Home"]):hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) aside a:not(#logo):hover,
 html[data-edge-web-backdrop][data-edge-host="universal"] header a:not([href="/"]):hover,
-html[data-edge-web-backdrop] button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):hover {
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"]) button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):hover {
   background:
     linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
     linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
@@ -738,22 +881,31 @@ html[data-edge-web-backdrop][data-edge-host="universal"] header a:not([href="/"]
 }
 
 /* 360° Galaxy Orbit animation on ANY hovered/focused gradient element across EVERY site */
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="search"]:hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="search"]:focus,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[role="searchbox"]:hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[role="searchbox"]:focus,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="search"] input:not([type="hidden"]):hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="search"] input:not([type="hidden"]):focus,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[type="search"]:hover,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[type="search"]:focus,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[role="searchbox"]:hover,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[role="searchbox"]:focus,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] [role="search"] input:not([type="hidden"]):hover,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] [role="search"] input:not([type="hidden"]):focus,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[placeholder*="Pesquis" i]:hover,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[placeholder*="Pesquis" i]:focus,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[placeholder*="Search" i]:hover,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[placeholder*="Search" i]:focus,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .RNNXgb:hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #container.ytd-searchbox:hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytSearchboxComponentInputBox:hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytSearchboxComponentSearchButton:hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] button.ytSearchboxComponentSearchButton:hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #search-icon-legacy:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .RNNXgb:focus-within,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-searchbox.ytSearchboxComponentHost:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-searchbox.ytSearchboxComponentHost:focus-within,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytSearchboxComponentHost:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytSearchboxComponentHost:focus-within,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-searchbox #search-form:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-searchbox #search-form:focus-within,
+html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] form[role="search"]:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] form[role="search"]:focus-within,
+html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] form#aso_search_form_anchor:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] form#aso_search_form_anchor:focus-within,
+html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .T-I.T-I-KE.L3:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .TO:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .aim:hover .TO,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #voice-search-button yt-button-shape button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-button-renderer#voice-search-button button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-notification-topbar-button-renderer button:hover,
@@ -761,8 +913,8 @@ html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-infinity-p
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-infinity-circle="1"]:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="submit"]:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="button"]:hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] a[role="button"]:hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="button"]:not(.ytp-button):not([class*="ytp-"]):hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] a[role="button"]:hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] [role="button"]:not(.ytp-button):not([class*="ytp-"]):hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-guide-entry-renderer:hover tp-yt-paper-item,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-guide-entry-renderer:hover tp-yt-paper-item,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-mini-guide-entry-renderer:hover,
@@ -782,14 +934,15 @@ html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="menuitem"]:hov
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="option"]:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="tab"]:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="treeitem"]:hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] nav a:not(#logo):not([aria-label*="Início"]):not([aria-label*="Home"]):hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] aside a:not(#logo):hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] nav a:not(#logo):not([aria-label*="Início"]):not([aria-label*="Home"]):hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] aside a:not(#logo):hover,
 html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] header a:not([href="/"]):hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):hover,
+html[data-edge-web-backdrop]:not([data-edge-host="gmail"])[data-edge-gradient-anim="on"] button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #description.ytd-watch-metadata:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-playlist-panel-renderer #container:hover,
-html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-search-box .search-box:hover {
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-search-box .search-box:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-search-box .search-box:focus-within {
   background:
     linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
     conic-gradient(from var(--edge-angle), #0a0616 0deg, #1d113d 65deg, #4d7cfe 135deg, #00e5ff 185deg, #b845ff 238deg, #ff2e93 290deg, #1d113d 338deg, #0a0616 360deg) border-box !important;
@@ -812,10 +965,19 @@ html[data-edge-web-backdrop] .RNNXgb input:hover,
 html[data-edge-web-backdrop] .RNNXgb input:focus,
 html[data-edge-web-backdrop] ytd-searchbox input:hover,
 html[data-edge-web-backdrop] ytd-searchbox input:focus,
+html[data-edge-web-backdrop] yt-searchbox input:hover,
+html[data-edge-web-backdrop] yt-searchbox input:focus,
+html[data-edge-web-backdrop] .ytSearchboxComponentInputBox:hover,
 html[data-edge-web-backdrop] .ytSearchboxComponentInputBox input:hover,
 html[data-edge-web-backdrop] .ytSearchboxComponentInputBox input:focus,
+html[data-edge-web-backdrop] .ytSearchboxComponentSearchButton:hover,
+html[data-edge-web-backdrop] button.ytSearchboxComponentSearchButton:hover,
+html[data-edge-web-backdrop] #search-icon-legacy:hover,
 html[data-edge-web-backdrop] ytmusic-search-box input:hover,
 html[data-edge-web-backdrop] ytmusic-search-box input:focus,
+html[data-edge-web-backdrop][data-edge-host="gmail"] form[role="search"] input:hover,
+html[data-edge-web-backdrop][data-edge-host="gmail"] form[role="search"] input:focus,
+html[data-edge-web-backdrop][data-edge-host="gmail"] form[role="search"] button:hover,
 html[data-edge-web-backdrop] ytd-topbar-logo-renderer a:hover,
 html[data-edge-web-backdrop] ytmusic-nav-bar a.ytmusic-nav-bar:hover {
   background: transparent !important;

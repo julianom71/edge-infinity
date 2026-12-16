@@ -11,7 +11,8 @@
 
   const HOST = (location.hostname || '').toLowerCase();
   const PATH = (location.pathname || '').toLowerCase();
-  const IS_GOOGLE = /(^|\.)google\./i.test(HOST);
+  const IS_GMAIL = HOST === 'mail.google.com';
+  const IS_GOOGLE = /(^|\.)google\./i.test(HOST) && !IS_GMAIL;
   const IS_GOOGLE_WIDGET =
     /^ogs\.google\./i.test(HOST) ||
     /^accounts\.google\./i.test(HOST) ||
@@ -26,6 +27,7 @@
     const root = document.documentElement;
     if (!root) return;
     if (IS_GOOGLE_WIDGET) root.setAttribute(HOST_ATTR, 'google-widget');
+    else if (IS_GMAIL) root.setAttribute(HOST_ATTR, 'gmail');
     else if (IS_GOOGLE) root.setAttribute(HOST_ATTR, 'google');
     else if (IS_YT_MUSIC) root.setAttribute(HOST_ATTR, 'ytmusic');
     else if (IS_YOUTUBE) root.setAttribute(HOST_ATTR, 'youtube');
@@ -62,7 +64,7 @@
   function detectLightSite() {
     const root = document.documentElement;
     if (!root || !document.body) return false;
-    if (IS_YOUTUBE || IS_YT_MUSIC || IS_GOOGLE || IS_GOOGLE_WIDGET) {
+    if (IS_YOUTUBE || IS_YT_MUSIC || IS_GOOGLE || IS_GOOGLE_WIDGET || IS_GMAIL) {
       root.removeAttribute(LIGHT_SITE_ATTR);
       return false;
     }
@@ -120,9 +122,9 @@
       });
     }
 
-    // 3. Skip generic surface scanner on YouTube & YouTube Music (fully styled via dedicated CSS
-    //    selectors so album/video cover overlays are never painted over).
-    if (IS_YOUTUBE || IS_YT_MUSIC) return;
+    // 3. Skip generic surface scanner on YouTube, YouTube Music & Gmail (fully styled via dedicated CSS
+    //    selectors so cover overlays and right-side icon wrappers are never broken).
+    if (IS_YOUTUBE || IS_YT_MUSIC || IS_GMAIL) return;
 
     // 4. Universal surface & interactive pill scanner across Google and ALL other websites
     const MEDIA_SKIP =
