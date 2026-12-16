@@ -1032,6 +1032,103 @@ html[data-edge-web-backdrop="oled"] ytmusic-detail-header-renderer yt-icon-butto
   box-sizing: border-box !important;
 }
 
+/* YouTube Music carousel navigation arrows (#navigation-buttons < >) — both arrows identical (even when disabled), OLED + circular Galaxy Orbit */
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-basic-header-renderer #navigation-buttons button,
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-renderer #navigation-buttons button,
+html[data-edge-web-backdrop] #previous-items-button button,
+html[data-edge-web-backdrop] #next-items-button button {
+  background: #050508 !important;
+  background-color: #050508 !important;
+  border: 1px solid #2a2a38 !important;
+  border-radius: 50% !important;
+  color: #f1f1f1 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  pointer-events: auto !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-basic-header-renderer #navigation-buttons,
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-basic-header-renderer #navigation-buttons yt-button-renderer,
+html[data-edge-web-backdrop] #previous-items-button,
+html[data-edge-web-backdrop] #next-items-button {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-basic-header-renderer #navigation-buttons yt-touch-feedback-shape,
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-basic-header-renderer #navigation-buttons .yt-spec-touch-feedback-shape__fill,
+html[data-edge-web-backdrop] #previous-items-button .yt-spec-touch-feedback-shape__fill,
+html[data-edge-web-backdrop] #next-items-button .yt-spec-touch-feedback-shape__fill {
+  background: transparent !important;
+  opacity: 0 !important;
+}
+
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-basic-header-renderer #navigation-buttons button:hover,
+html[data-edge-web-backdrop] ytmusic-carousel-shelf-renderer #navigation-buttons button:hover,
+html[data-edge-web-backdrop] #previous-items-button button:hover,
+html[data-edge-web-backdrop] #next-items-button button:hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(135deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 9px rgba(0, 229, 255, 0.25) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-carousel-shelf-basic-header-renderer #navigation-buttons button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-carousel-shelf-renderer #navigation-buttons button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #previous-items-button button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #next-items-button button:hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    conic-gradient(from var(--edge-angle), #0a0616 0deg, #1d113d 65deg, #4d7cfe 135deg, #00e5ff 185deg, #b845ff 238deg, #ff2e93 290deg, #1d113d 338deg, #0a0616 360deg) border-box !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 11px rgba(0, 229, 255, 0.28) !important;
+  animation: edgeGalaxyOrbit 2.0s linear infinite !important;
+}
+
+/* YouTube Music top-left Hamburger menu (next to "Music" logo) — zero grey circle, circular Galaxy Orbit on hover */
+html[data-edge-web-backdrop] ytmusic-nav-bar #guide-button yt-interaction,
+html[data-edge-web-backdrop] ytmusic-nav-bar #guide-button .yt-spec-touch-feedback-shape__fill,
+html[data-edge-web-backdrop] ytmusic-nav-bar #guide-button paper-ripple {
+  background: transparent !important;
+  opacity: 0 !important;
+}
+
+html[data-edge-web-backdrop] ytmusic-nav-bar #guide-button {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop] ytmusic-nav-bar #guide-button button,
+html[data-edge-web-backdrop] ytmusic-nav-bar #guide-button button:hover {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+html[data-edge-web-backdrop] ytmusic-nav-bar #guide-button:hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(135deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 9px rgba(0, 229, 255, 0.25) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-nav-bar #guide-button:hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    conic-gradient(from var(--edge-angle), #0a0616 0deg, #1d113d 65deg, #4d7cfe 135deg, #00e5ff 185deg, #b845ff 238deg, #ff2e93 290deg, #1d113d 338deg, #0a0616 360deg) border-box !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 11px rgba(0, 229, 255, 0.28) !important;
+  animation: edgeGalaxyOrbit 2.0s linear infinite !important;
+}
+
 /* YouTube Music carousel shelf arrow buttons (< and >) — strictly scoped, Pure OLED + circular Galaxy Orbit on enabled hover */
 html[data-edge-web-backdrop="oled"] ytmusic-carousel .previous-items-button,
 html[data-edge-web-backdrop="oled"] ytmusic-carousel .next-items-button,

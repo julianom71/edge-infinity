@@ -360,17 +360,30 @@
 
     // 3.5. Dedicated right-side header & companion icon detector for Gmail (?, Settings, Gemini, 9-dots, side rail)
     if (IS_GMAIL) {
-      const iconCandidates = rootNode.querySelectorAll('header a, header button, header [role="button"], .bAw [role="button"]');
-      for (let i = 0; i < iconCandidates.length && i < 120; i++) {
-        const el = iconCandidates[i];
-        if (el.hasAttribute(GMAIL_ICON_ATTR)) continue;
-        if (el.closest('form[role="search"], form#aso_search_form_anchor')) continue;
-        if (el.closest(`[${GMAIL_ICON_ATTR}]`)) continue;
-        // Skip logo link & profile avatar (already has its own circular Google One ring)
-        if (el.querySelector('img[src*="googleusercontent"], img[src*="logo"]')) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.width >= 26 && rect.width <= 56 && rect.height >= 26 && rect.height <= 56) {
-          el.setAttribute(GMAIL_ICON_ATTR, '1');
+      // Icon-centric detection: tag ONLY the square wrapper whose center matches the icon center (ring always centered on ?, gear, Gemini, 9-dots)
+      if (rootNode === document) {
+        document.querySelectorAll(`[${GMAIL_ICON_ATTR}]`).forEach((el) => el.removeAttribute(GMAIL_ICON_ATTR));
+      }
+      const icons = rootNode.querySelectorAll('header svg, header img, .bAw svg, .bAw img');
+      for (let i = 0; i < icons.length && i < 160; i++) {
+        const ic = icons[i];
+        if (ic.closest('form[role="search"], form#aso_search_form_anchor')) continue;
+        if (ic.tagName === 'IMG' && /googleusercontent|logo/i.test(ic.getAttribute('src') || '')) continue;
+        const ir = ic.getBoundingClientRect();
+        if (ir.width < 12 || ir.width > 36 || ir.height < 12 || ir.height > 36) continue;
+        const icx = ir.left + ir.width / 2;
+        const icy = ir.top + ir.height / 2;
+        let cur = ic.parentElement;
+        let best = null;
+        for (let d = 0; d < 6 && cur && cur !== document.body; d++, cur = cur.parentElement) {
+          const r = cur.getBoundingClientRect();
+          if (r.width > 56 || r.height > 56) break;
+          const centered = Math.abs(r.left + r.width / 2 - icx) <= 3 && Math.abs(r.top + r.height / 2 - icy) <= 3;
+          if (r.width >= 30 && r.height >= 30 && Math.abs(r.width - r.height) <= 6 && centered) best = cur;
+        }
+        if (best && !best.closest(`[${GMAIL_ICON_ATTR}]`)) {
+          best.querySelectorAll(`[${GMAIL_ICON_ATTR}]`).forEach((n) => n.removeAttribute(GMAIL_ICON_ATTR));
+          best.setAttribute(GMAIL_ICON_ATTR, '1');
         }
       }
 
