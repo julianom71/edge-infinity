@@ -1,0 +1,913 @@
+/* ============================================================================
+ * Edge Infinity v1.0.0 — Universal OLED, Acrylic & Hover 360° Galaxy Orbit
+ * Author: Juliano Mendonça
+ * ============================================================================ */
+
+@property --edge-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 135deg;
+}
+
+@keyframes edgeGalaxyOrbit {
+  from { --edge-angle: 0deg; }
+  to   { --edge-angle: 360deg; }
+}
+
+@keyframes edgeBarFlow {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ----------------------------------------------------------------------------
+ * UNIVERSAL LIGHT-SITE READABILITY (auto-activated only on non-dark websites)
+ * ---------------------------------------------------------------------------- */
+html[data-edge-web-backdrop][data-edge-light-site="1"] body,
+html[data-edge-web-backdrop][data-edge-light-site="1"] p,
+html[data-edge-web-backdrop][data-edge-light-site="1"] span,
+html[data-edge-web-backdrop][data-edge-light-site="1"] li,
+html[data-edge-web-backdrop][data-edge-light-site="1"] td,
+html[data-edge-web-backdrop][data-edge-light-site="1"] th,
+html[data-edge-web-backdrop][data-edge-light-site="1"] h1,
+html[data-edge-web-backdrop][data-edge-light-site="1"] h2,
+html[data-edge-web-backdrop][data-edge-light-site="1"] h3,
+html[data-edge-web-backdrop][data-edge-light-site="1"] h4,
+html[data-edge-web-backdrop][data-edge-light-site="1"] label {
+  color: #ededed !important;
+}
+
+html[data-edge-web-backdrop][data-edge-light-site="1"] a {
+  color: #82cfff !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * MODE 1: FULL OLED BLACK (#000000)
+ * ---------------------------------------------------------------------------- */
+html[data-edge-web-backdrop="oled"],
+html[data-edge-web-backdrop="oled"][dark],
+html[data-edge-web-backdrop="oled"] [dark],
+html[data-edge-web-backdrop="oled"] body {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  color-scheme: dark !important;
+  --yt-spec-base-background: #000000 !important;
+  --yt-spec-raised-background: #000000 !important;
+  --yt-spec-menu-background: #050507 !important;
+  --yt-spec-general-background-a: #000000 !important;
+  --yt-spec-general-background-b: #000000 !important;
+  --yt-spec-general-background-c: #000000 !important;
+  --yt-spec-brand-background-solid: #000000 !important;
+  --yt-spec-brand-background-primary: #000000 !important;
+  --yt-spec-brand-background-secondary: #000000 !important;
+  --yt-frosted-glass-desktop: #000000 !important;
+  --ytmusic-color-black1: #000000 !important;
+  --ytmusic-color-black2: #000000 !important;
+  --ytmusic-color-black3: #050507 !important;
+  --ytmusic-color-black4: #000000 !important;
+  --ytmusic-background: #000000 !important;
+  --ytmusic-nav-bar-background: #000000 !important;
+  --ytmusic-player-bar-background: #000000 !important;
+  --gm3-sys-color-background: #000000 !important;
+  --gm3-sys-color-surface: #000000 !important;
+  --gm3-sys-color-surface-dim: #000000 !important;
+  --gm3-sys-color-surface-bright: #050507 !important;
+  --gm3-sys-color-surface-variant: #050507 !important;
+  --gm3-sys-color-surface-container-lowest: #000000 !important;
+  --gm3-sys-color-surface-container-low: #000000 !important;
+  --gm3-sys-color-surface-container: #000000 !important;
+  --gm3-sys-color-surface-container-high: #000000 !important;
+  --gm3-sys-color-surface-container-highest: #050507 !important;
+  --mdc-theme-surface: #000000 !important;
+  --bgColor-default: #000000 !important;
+  --bgColor-muted: #050505 !important;
+  --color-canvas-default: #000000 !important;
+  --color-canvas-subtle: #050505 !important;
+  --edge-pill-bg: #06060a;
+}
+
+/* Remove YouTube grey ambient halo around the video player in OLED mode */
+html[data-edge-web-backdrop="oled"] #cinematics,
+html[data-edge-web-backdrop="oled"] #cinematics-container,
+html[data-edge-web-backdrop="oled"] ytd-watch-flexy #cinematics {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+/* Pure #000000 OLED across YouTube, YouTube Music, Google, Google Apps popup & ALL sites */
+html[data-edge-web-backdrop="oled"] [data-edge-oled-surface="1"],
+html[data-edge-web-backdrop="oled"][data-edge-host="google-widget"] body,
+html[data-edge-web-backdrop="oled"][data-edge-host="google-widget"] c-wiz,
+html[data-edge-web-backdrop="oled"][data-edge-host="google-widget"] div,
+html[data-edge-web-backdrop="oled"][data-edge-host="google-widget"] ul,
+html[data-edge-web-backdrop="oled"][data-edge-host="google-widget"] section,
+html[data-edge-web-backdrop="oled"][data-edge-host="google-widget"] main,
+html[data-edge-web-backdrop="oled"] ytd-app,
+html[data-edge-web-backdrop="oled"] ytd-app[background-color-update_],
+html[data-edge-web-backdrop="oled"] ytd-masthead,
+html[data-edge-web-backdrop="oled"] #masthead-container,
+html[data-edge-web-backdrop="oled"] #masthead,
+html[data-edge-web-backdrop="oled"] #background.ytd-masthead,
+html[data-edge-web-backdrop="oled"] #container.ytd-masthead,
+html[data-edge-web-backdrop="oled"] tp-yt-app-drawer,
+html[data-edge-web-backdrop="oled"] #drawer,
+html[data-edge-web-backdrop="oled"] #guide-wrapper,
+html[data-edge-web-backdrop="oled"] #guide-content,
+html[data-edge-web-backdrop="oled"] #guide-inner-content,
+html[data-edge-web-backdrop="oled"] #sections.ytd-guide-renderer,
+html[data-edge-web-backdrop="oled"] ytd-guide-renderer,
+html[data-edge-web-backdrop="oled"] ytd-mini-guide-renderer,
+html[data-edge-web-backdrop="oled"] ytd-mini-guide-entry-renderer,
+html[data-edge-web-backdrop="oled"] #chips-wrapper,
+html[data-edge-web-backdrop="oled"] #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
+html[data-edge-web-backdrop="oled"] ytd-feed-filter-chip-bar-renderer,
+html[data-edge-web-backdrop="oled"] #frosted-glass,
+html[data-edge-web-backdrop="oled"] #frosted-glass.with-chipbar,
+html[data-edge-web-backdrop="oled"] ytd-page-manager,
+html[data-edge-web-backdrop="oled"] ytd-browse,
+html[data-edge-web-backdrop="oled"] ytd-watch-flexy,
+html[data-edge-web-backdrop="oled"] ytd-rich-grid-renderer,
+html[data-edge-web-backdrop="oled"] ytd-two-column-browse-results-renderer,
+html[data-edge-web-backdrop="oled"] #full-bleed-container,
+html[data-edge-web-backdrop="oled"] #player-full-bleed-container,
+html[data-edge-web-backdrop="oled"] #player-theater-container,
+html[data-edge-web-backdrop="oled"] #player-container-outer,
+html[data-edge-web-backdrop="oled"] #player-container-inner,
+html[data-edge-web-backdrop="oled"] #player-container,
+html[data-edge-web-backdrop="oled"] #ytd-player,
+html[data-edge-web-backdrop="oled"] #below,
+html[data-edge-web-backdrop="oled"] #meta,
+html[data-edge-web-backdrop="oled"] #meta-contents,
+html[data-edge-web-backdrop="oled"] #top-row,
+html[data-edge-web-backdrop="oled"] #bottom-row,
+html[data-edge-web-backdrop="oled"] #owner,
+html[data-edge-web-backdrop="oled"] ytd-watch-metadata,
+html[data-edge-web-backdrop="oled"] ytd-video-primary-info-renderer,
+html[data-edge-web-backdrop="oled"] ytd-video-secondary-info-renderer,
+html[data-edge-web-backdrop="oled"] ytd-comments,
+html[data-edge-web-backdrop="oled"] #comments,
+html[data-edge-web-backdrop="oled"] ytd-item-section-renderer,
+html[data-edge-web-backdrop="oled"] ytd-watch-next-secondary-results-renderer,
+html[data-edge-web-backdrop="oled"] #related,
+html[data-edge-web-backdrop="oled"] ytd-engagement-panel-section-list-renderer,
+html[data-edge-web-backdrop="oled"] #panels,
+html[data-edge-web-backdrop="oled"] ytd-playlist-panel-renderer .header,
+html[data-edge-web-backdrop="oled"] ytd-playlist-panel-renderer #items,
+html[data-edge-web-backdrop="oled"] #page-manager,
+html[data-edge-web-backdrop="oled"] #columns,
+html[data-edge-web-backdrop="oled"] #primary,
+html[data-edge-web-backdrop="oled"] #secondary,
+html[data-edge-web-backdrop="oled"] ytd-app > #content,
+html[data-edge-web-backdrop="oled"] ytmusic-app,
+html[data-edge-web-backdrop="oled"] ytmusic-app-layout,
+html[data-edge-web-backdrop="oled"] ytmusic-nav-bar,
+html[data-edge-web-backdrop="oled"] #nav-bar-background,
+html[data-edge-web-backdrop="oled"] #mini-guide-background,
+html[data-edge-web-backdrop="oled"] ytmusic-guide-renderer,
+html[data-edge-web-backdrop="oled"] ytmusic-player-bar,
+html[data-edge-web-backdrop="oled"] #player-bar-background,
+html[data-edge-web-backdrop="oled"] ytmusic-player-page,
+html[data-edge-web-backdrop="oled"] #player-page,
+html[data-edge-web-backdrop="oled"] #background-gradient,
+html[data-edge-web-backdrop="oled"] ytmusic-browse-response,
+html[data-edge-web-backdrop="oled"] ytmusic-tabbed-search-results-renderer,
+html[data-edge-web-backdrop="oled"] ytmusic-search-page,
+html[data-edge-web-backdrop="oled"] ytmusic-section-list-renderer,
+html[data-edge-web-backdrop="oled"] ytmusic-detail-header-renderer,
+html[data-edge-web-backdrop="oled"] ytmusic-responsive-header-renderer,
+html[data-edge-web-backdrop="oled"] ytmusic-player-queue,
+html[data-edge-web-backdrop="oled"] ytmusic-chip-cloud-renderer,
+html[data-edge-web-backdrop="oled"] main,
+html[data-edge-web-backdrop="oled"] header,
+html[data-edge-web-backdrop="oled"] nav,
+html[data-edge-web-backdrop="oled"] aside,
+html[data-edge-web-backdrop="oled"] footer,
+html[data-edge-web-backdrop="oled"] [role="navigation"],
+html[data-edge-web-backdrop="oled"] [role="contentinfo"],
+html[data-edge-web-backdrop="oled"] .c93Gbe,
+html[data-edge-web-backdrop="oled"] .o3j99,
+html[data-edge-web-backdrop="oled"] .uU7dJb,
+html[data-edge-web-backdrop="oled"] .KxwPGc,
+html[data-edge-web-backdrop="oled"] .EHzcec,
+html[data-edge-web-backdrop="oled"] .LVal7b,
+html[data-edge-web-backdrop="oled"] .u4RcUd {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+/* Floating menus, dialogs & dropdowns -> pure OLED #000000 with refined accent edge */
+html[data-edge-web-backdrop="oled"] [data-edge-float-surface="1"],
+html[data-edge-web-backdrop="oled"] .UUbT9,
+html[data-edge-web-backdrop="oled"] .aajZCb,
+html[data-edge-web-backdrop="oled"] .OBMEnb,
+html[data-edge-web-backdrop="oled"] .G43f7e,
+html[data-edge-web-backdrop="oled"] .erkvQe,
+html[data-edge-web-backdrop="oled"] .lJ9FBc,
+html[data-edge-web-backdrop="oled"] .ytSearchboxComponentSuggestionsContainer,
+html[data-edge-web-backdrop="oled"] .ytSearchboxComponentReportButton,
+html[data-edge-web-backdrop="oled"] .sbsb_a,
+html[data-edge-web-backdrop="oled"] .sbdd_b,
+html[data-edge-web-backdrop="oled"] ytd-searchbox [role="listbox"],
+html[data-edge-web-backdrop="oled"] ytmusic-search-box #suggestion-list,
+html[data-edge-web-backdrop="oled"] ytmusic-search-suggestions-section,
+html[data-edge-web-backdrop="oled"] [role="listbox"],
+html[data-edge-web-backdrop="oled"] [role="menu"],
+html[data-edge-web-backdrop="oled"] dialog {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  border-color: rgba(157, 78, 221, 0.35) !important;
+}
+
+html[data-edge-web-backdrop="oled"] #frosted-glass,
+html[data-edge-web-backdrop="oled"] #frosted-glass.with-chipbar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Never paint solid black over YouTube Music album/playlist cover overlays */
+html[data-edge-web-backdrop] ytmusic-item-thumbnail-overlay-renderer,
+html[data-edge-web-backdrop] ytmusic-item-thumbnail-overlay-renderer #background,
+html[data-edge-web-backdrop] ytmusic-item-thumbnail-overlay-renderer #content {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * MODE 2: ACRYLIC (DARK TRANSLUCENT GLASS OVER WINDOWS 11 ACRYLIC BACKDROP)
+ * ---------------------------------------------------------------------------- */
+html[data-edge-web-backdrop="acrylic"],
+html[data-edge-web-backdrop="acrylic"][dark],
+html[data-edge-web-backdrop="acrylic"] [dark],
+html[data-edge-web-backdrop="acrylic"] body {
+  background: rgba(6, 8, 14, 0.42) !important;
+  background-color: rgba(6, 8, 14, 0.42) !important;
+  background-image: none !important;
+  color-scheme: dark !important;
+  --yt-spec-base-background: transparent !important;
+  --yt-spec-raised-background: rgba(10, 12, 20, 0.42) !important;
+  --yt-spec-menu-background: rgba(12, 14, 22, 0.84) !important;
+  --yt-spec-general-background-a: transparent !important;
+  --yt-spec-general-background-b: transparent !important;
+  --yt-spec-general-background-c: transparent !important;
+  --yt-spec-brand-background-solid: transparent !important;
+  --yt-spec-brand-background-primary: transparent !important;
+  --yt-spec-brand-background-secondary: transparent !important;
+  --yt-frosted-glass-desktop: rgba(8, 10, 18, 0.48) !important;
+  --ytmusic-background: transparent !important;
+  --ytmusic-nav-bar-background: rgba(8, 10, 18, 0.50) !important;
+  --ytmusic-player-bar-background: rgba(8, 10, 18, 0.65) !important;
+  --bgColor-default: transparent !important;
+  --bgColor-muted: rgba(10, 12, 20, 0.32) !important;
+  --color-canvas-default: transparent !important;
+  --color-canvas-subtle: rgba(10, 12, 20, 0.32) !important;
+  --edge-pill-bg: rgba(12, 16, 28, 0.62);
+}
+
+html[data-edge-web-backdrop="acrylic"] [data-edge-oled-surface="1"],
+html[data-edge-web-backdrop="acrylic"] ytd-app,
+html[data-edge-web-backdrop="acrylic"] ytd-app[background-color-update_],
+html[data-edge-web-backdrop="acrylic"] ytd-masthead,
+html[data-edge-web-backdrop="acrylic"] #masthead-container,
+html[data-edge-web-backdrop="acrylic"] #masthead,
+html[data-edge-web-backdrop="acrylic"] #background.ytd-masthead,
+html[data-edge-web-backdrop="acrylic"] #container.ytd-masthead,
+html[data-edge-web-backdrop="acrylic"] tp-yt-app-drawer,
+html[data-edge-web-backdrop="acrylic"] #drawer,
+html[data-edge-web-backdrop="acrylic"] #guide-wrapper,
+html[data-edge-web-backdrop="acrylic"] #guide-content,
+html[data-edge-web-backdrop="acrylic"] #guide-inner-content,
+html[data-edge-web-backdrop="acrylic"] #sections.ytd-guide-renderer,
+html[data-edge-web-backdrop="acrylic"] ytd-guide-renderer,
+html[data-edge-web-backdrop="acrylic"] ytd-mini-guide-renderer,
+html[data-edge-web-backdrop="acrylic"] ytd-mini-guide-entry-renderer,
+html[data-edge-web-backdrop="acrylic"] #chips-wrapper,
+html[data-edge-web-backdrop="acrylic"] #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
+html[data-edge-web-backdrop="acrylic"] ytd-feed-filter-chip-bar-renderer,
+html[data-edge-web-backdrop="acrylic"] #frosted-glass,
+html[data-edge-web-backdrop="acrylic"] #frosted-glass.with-chipbar,
+html[data-edge-web-backdrop="acrylic"] ytd-page-manager,
+html[data-edge-web-backdrop="acrylic"] ytd-browse,
+html[data-edge-web-backdrop="acrylic"] ytd-watch-flexy,
+html[data-edge-web-backdrop="acrylic"] ytd-rich-grid-renderer,
+html[data-edge-web-backdrop="acrylic"] ytd-two-column-browse-results-renderer,
+html[data-edge-web-backdrop="acrylic"] ytd-playlist-panel-renderer .header,
+html[data-edge-web-backdrop="acrylic"] ytd-playlist-panel-renderer #items,
+html[data-edge-web-backdrop="acrylic"] #page-manager,
+html[data-edge-web-backdrop="acrylic"] #columns,
+html[data-edge-web-backdrop="acrylic"] #primary,
+html[data-edge-web-backdrop="acrylic"] #secondary,
+html[data-edge-web-backdrop="acrylic"] ytd-app > #content,
+html[data-edge-web-backdrop="acrylic"] ytmusic-app,
+html[data-edge-web-backdrop="acrylic"] ytmusic-app-layout,
+html[data-edge-web-backdrop="acrylic"] ytmusic-nav-bar,
+html[data-edge-web-backdrop="acrylic"] #nav-bar-background,
+html[data-edge-web-backdrop="acrylic"] #mini-guide-background,
+html[data-edge-web-backdrop="acrylic"] ytmusic-guide-renderer,
+html[data-edge-web-backdrop="acrylic"] ytmusic-player-page,
+html[data-edge-web-backdrop="acrylic"] #background-gradient,
+html[data-edge-web-backdrop="acrylic"] ytmusic-browse-response,
+html[data-edge-web-backdrop="acrylic"] main,
+html[data-edge-web-backdrop="acrylic"] header,
+html[data-edge-web-backdrop="acrylic"] nav,
+html[data-edge-web-backdrop="acrylic"] aside,
+html[data-edge-web-backdrop="acrylic"] footer,
+html[data-edge-web-backdrop="acrylic"] [role="navigation"],
+html[data-edge-web-backdrop="acrylic"] [role="contentinfo"],
+html[data-edge-web-backdrop="acrylic"] .c93Gbe,
+html[data-edge-web-backdrop="acrylic"] .o3j99,
+html[data-edge-web-backdrop="acrylic"] .uU7dJb,
+html[data-edge-web-backdrop="acrylic"] .KxwPGc {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html[data-edge-web-backdrop="acrylic"] [data-edge-float-surface="1"],
+html[data-edge-web-backdrop="acrylic"] .UUbT9,
+html[data-edge-web-backdrop="acrylic"] .aajZCb,
+html[data-edge-web-backdrop="acrylic"] .OBMEnb,
+html[data-edge-web-backdrop="acrylic"] .G43f7e,
+html[data-edge-web-backdrop="acrylic"] .erkvQe,
+html[data-edge-web-backdrop="acrylic"] .ytSearchboxComponentSuggestionsContainer,
+html[data-edge-web-backdrop="acrylic"] .sbsb_a,
+html[data-edge-web-backdrop="acrylic"] .sbdd_b,
+html[data-edge-web-backdrop="acrylic"] .EHzcec,
+html[data-edge-web-backdrop="acrylic"] .LVal7b,
+html[data-edge-web-backdrop="acrylic"] ytmusic-player-bar,
+html[data-edge-web-backdrop="acrylic"] ytmusic-search-box #suggestion-list,
+html[data-edge-web-backdrop="acrylic"] ytd-searchbox [role="listbox"],
+html[data-edge-web-backdrop="acrylic"] [role="listbox"],
+html[data-edge-web-backdrop="acrylic"] [role="menu"],
+html[data-edge-web-backdrop="acrylic"] dialog {
+  background: rgba(10, 12, 20, 0.78) !important;
+  background-color: rgba(10, 12, 20, 0.78) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  border-color: rgba(157, 78, 221, 0.35) !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * FIXED REFINED 1px INFINITY GRADIENT — SEARCH BARS (YOUTUBE, GOOGLE & ANY SITE)
+ * ---------------------------------------------------------------------------- */
+
+/* Universal search boxes across any website (avoiding inner inputs of Google/YouTube/YTM) */
+html[data-edge-web-backdrop] input[type="search"],
+html[data-edge-web-backdrop] input[role="searchbox"],
+html[data-edge-web-backdrop] [role="search"] input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+html[data-edge-web-backdrop][data-edge-host="universal"] input[placeholder*="Pesquis" i],
+html[data-edge-web-backdrop][data-edge-host="universal"] input[placeholder*="Search" i],
+html[data-edge-web-backdrop][data-edge-host="universal"] input[aria-label*="Pesquis" i],
+html[data-edge-web-backdrop][data-edge-host="universal"] input[aria-label*="Search" i] {
+  background:
+    linear-gradient(var(--edge-pill-bg, #050508), var(--edge-pill-bg, #050508)) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  color: #f3f3f3 !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.16) !important;
+}
+
+/* Keep Google, YouTube & YouTube Music inner search inputs clean (parent carries the border) */
+html[data-edge-web-backdrop] .RNNXgb input,
+html[data-edge-web-backdrop] ytd-searchbox input,
+html[data-edge-web-backdrop] .ytSearchboxComponentInputBox input,
+html[data-edge-web-backdrop] ytmusic-search-box input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* OLED Search bar & topbar circular buttons (Google, YouTube, YouTube Music) */
+html[data-edge-web-backdrop="oled"] .RNNXgb,
+html[data-edge-web-backdrop="oled"] ytmusic-search-box .search-box {
+  background:
+    linear-gradient(#050508, #050508) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 0 10px rgba(77, 124, 254, 0.18) !important;
+}
+
+html[data-edge-web-backdrop="oled"] #container.ytd-searchbox,
+html[data-edge-web-backdrop="oled"] .ytSearchboxComponentInputBox {
+  background:
+    linear-gradient(#050508, #050508) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-right: none !important;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.14) !important;
+}
+
+html[data-edge-web-backdrop="oled"] .ytSearchboxComponentSearchButton,
+html[data-edge-web-backdrop="oled"] button.ytSearchboxComponentSearchButton,
+html[data-edge-web-backdrop="oled"] #search-icon-legacy {
+  background:
+    linear-gradient(#050508, #050508) padding-box,
+    linear-gradient(90deg, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 0 8px rgba(255, 46, 147, 0.14) !important;
+}
+
+html[data-edge-web-backdrop="oled"] #voice-search-button yt-button-shape button,
+html[data-edge-web-backdrop="oled"] ytd-button-renderer#voice-search-button button,
+html[data-edge-web-backdrop="oled"] ytd-notification-topbar-button-renderer button {
+  background:
+    linear-gradient(#050508, #050508) padding-box,
+    linear-gradient(135deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.16) !important;
+}
+
+/* Acrylic Search bar & topbar circular buttons */
+html[data-edge-web-backdrop="acrylic"] .RNNXgb,
+html[data-edge-web-backdrop="acrylic"] ytmusic-search-box .search-box {
+  background:
+    linear-gradient(rgba(10, 14, 24, 0.60), rgba(10, 14, 24, 0.60)) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  backdrop-filter: blur(18px) !important;
+  box-shadow: 0 0 12px rgba(77, 124, 254, 0.22) !important;
+}
+
+html[data-edge-web-backdrop="acrylic"] #container.ytd-searchbox,
+html[data-edge-web-backdrop="acrylic"] .ytSearchboxComponentInputBox {
+  background:
+    linear-gradient(rgba(12, 16, 28, 0.56), rgba(12, 16, 28, 0.56)) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-right: none !important;
+  backdrop-filter: blur(18px) !important;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.18) !important;
+}
+
+html[data-edge-web-backdrop="acrylic"] .ytSearchboxComponentSearchButton,
+html[data-edge-web-backdrop="acrylic"] button.ytSearchboxComponentSearchButton,
+html[data-edge-web-backdrop="acrylic"] #search-icon-legacy {
+  background:
+    linear-gradient(rgba(12, 16, 28, 0.56), rgba(12, 16, 28, 0.56)) padding-box,
+    linear-gradient(90deg, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  backdrop-filter: blur(18px) !important;
+  box-shadow: 0 0 10px rgba(255, 46, 147, 0.18) !important;
+}
+
+html[data-edge-web-backdrop="acrylic"] #voice-search-button yt-button-shape button,
+html[data-edge-web-backdrop="acrylic"] ytd-button-renderer#voice-search-button button,
+html[data-edge-web-backdrop="acrylic"] ytd-notification-topbar-button-renderer button {
+  background:
+    linear-gradient(rgba(12, 16, 28, 0.56), rgba(12, 16, 28, 0.56)) padding-box,
+    linear-gradient(135deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+  backdrop-filter: blur(18px) !important;
+  box-shadow: 0 0 10px rgba(157, 78, 221, 0.20) !important;
+}
+
+html[data-edge-web-backdrop] #voice-search-button,
+html[data-edge-web-backdrop] ytd-notification-topbar-button-renderer yt-icon-button {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Google top-right links ("Gmail", "Imagens") underline + 9-dots + unclipped popup frame */
+html[data-edge-web-backdrop] [data-edge-nav-link="1"],
+html[data-edge-web-backdrop][data-edge-host="google"] a[href*="mail.google.com"],
+html[data-edge-web-backdrop][data-edge-host="google"] a[href*="imghp"] {
+  position: relative !important;
+  padding-bottom: 3px !important;
+  text-decoration: none !important;
+}
+
+html[data-edge-web-backdrop] [data-edge-nav-link="1"]::after,
+html[data-edge-web-backdrop][data-edge-host="google"] a[href*="mail.google.com"]::after,
+html[data-edge-web-backdrop][data-edge-host="google"] a[href*="imghp"]::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 1.5px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) !important;
+  background-size: 200% 100% !important;
+  box-shadow: 0 0 6px rgba(0, 229, 255, 0.32) !important;
+}
+
+html[data-edge-web-backdrop] [data-edge-infinity-circle="1"] {
+  background:
+    linear-gradient(#060609, #060609) padding-box,
+    linear-gradient(135deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop="oled"] div:has(> iframe[name="app"]) {
+  box-sizing: border-box !important;
+  background:
+    linear-gradient(#000000, #000000) padding-box,
+    linear-gradient(135deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 28px !important;
+  overflow: hidden !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.85), 0 0 12px rgba(77, 124, 254, 0.22) !important;
+}
+
+html[data-edge-web-backdrop="oled"] iframe[name="app"] {
+  box-sizing: border-box !important;
+  border: none !important;
+  border-radius: 27px !important;
+  background: #000000 !important;
+}
+
+/* Google homepage pill buttons & Google Apps edit pencil button */
+html[data-edge-web-backdrop] [data-edge-infinity-pill="1"],
+html[data-edge-web-backdrop] .FPdoLc input[type="submit"],
+html[data-edge-web-backdrop] .lJ9FBc input[type="submit"],
+html[data-edge-web-backdrop] input.gNO89b,
+html[data-edge-web-backdrop] input.RNmpXc {
+  background:
+    linear-gradient(#060609, #060609) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  color: #f3f3f3 !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.16) !important;
+}
+
+/* YouTube "+ Criar" / "+ Create" topbar button */
+html[data-edge-web-backdrop] #buttons ytd-button-renderer yt-button-shape button,
+html[data-edge-web-backdrop] ytd-masthead .yt-spec-button-shape-next--tonal,
+html[data-edge-web-backdrop] ytd-masthead button[aria-label*="Criar"],
+html[data-edge-web-backdrop] ytd-masthead button[aria-label*="Create"] {
+  background:
+    linear-gradient(#060609, #060609) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 0 8px rgba(157, 78, 221, 0.18) !important;
+}
+
+/* Active left-sidebar / navigation items (YouTube, YouTube Music & ANY website) */
+html[data-edge-web-backdrop] ytd-guide-entry-renderer[active] #endpoint,
+html[data-edge-web-backdrop] ytd-guide-entry-renderer[active],
+html[data-edge-web-backdrop] ytmusic-guide-entry-renderer[active],
+html[data-edge-web-backdrop] ytd-guide-entry-renderer:hover,
+html[data-edge-web-backdrop] ytd-guide-entry-renderer:hover #endpoint,
+html[data-edge-web-backdrop] ytmusic-guide-entry-renderer:hover,
+html[data-edge-web-backdrop] ytmusic-guide-entry-renderer:hover #endpoint {
+  background: transparent !important;
+}
+
+html[data-edge-web-backdrop] ytd-guide-entry-renderer tp-yt-paper-item,
+html[data-edge-web-backdrop] ytmusic-guide-entry-renderer tp-yt-paper-item {
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop] ytd-guide-entry-renderer yt-interaction,
+html[data-edge-web-backdrop] ytmusic-guide-entry-renderer yt-interaction,
+html[data-edge-web-backdrop] ytd-guide-entry-renderer tp-yt-paper-item::before,
+html[data-edge-web-backdrop] ytmusic-guide-entry-renderer tp-yt-paper-item::before {
+  opacity: 0 !important;
+  background: transparent !important;
+}
+
+html[data-edge-web-backdrop] ytd-guide-entry-renderer[active] tp-yt-paper-item,
+html[data-edge-web-backdrop] ytmusic-guide-entry-renderer[active] tp-yt-paper-item,
+html[data-edge-web-backdrop][data-edge-host="universal"] nav a[aria-current="page"],
+html[data-edge-web-backdrop][data-edge-host="universal"] aside a[aria-current="page"],
+html[data-edge-web-backdrop][data-edge-host="universal"] [role="tab"][aria-selected="true"] {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.18) !important;
+}
+
+/* YouTube & YouTube Music watch-page action buttons */
+html[data-edge-web-backdrop] #subscribe-button button,
+html[data-edge-web-backdrop] #sponsor-button button,
+html[data-edge-web-backdrop] ytd-subscribe-button-renderer button,
+html[data-edge-web-backdrop] yt-subscribe-button-view-model button,
+html[data-edge-web-backdrop] ytd-subscription-notification-toggle-button-renderer-next button,
+html[data-edge-web-backdrop] #actions ytd-button-renderer button,
+html[data-edge-web-backdrop] #actions yt-button-view-model button,
+html[data-edge-web-backdrop] #actions .yt-spec-button-shape-next--tonal,
+html[data-edge-web-backdrop] #actions #button-shape button,
+html[data-edge-web-backdrop] ytd-watch-metadata #actions button.yt-spec-button-shape-next,
+html[data-edge-web-backdrop] ytd-watch-metadata ytd-menu-renderer #button-shape button,
+html[data-edge-web-backdrop] ytd-watch-metadata ytd-download-button-renderer button,
+html[data-edge-web-backdrop] ytmusic-subscribe-button-renderer button {
+  background:
+    linear-gradient(#060609, #060609) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 0 7px rgba(77, 124, 254, 0.15) !important;
+}
+
+/* YouTube Like / Dislike segmented pill — single refined 1px border, zero clipping */
+html[data-edge-web-backdrop] segmented-like-dislike-button-view-model {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+html[data-edge-web-backdrop] .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper {
+  background:
+    linear-gradient(#060609, #060609) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+  min-height: 36px !important;
+  height: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  overflow: hidden !important;
+  box-shadow: 0 0 7px rgba(77, 124, 254, 0.15) !important;
+}
+
+html[data-edge-web-backdrop] segmented-like-dislike-button-view-model button,
+html[data-edge-web-backdrop] like-button-view-model button,
+html[data-edge-web-backdrop] dislike-button-view-model button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  animation: none !important;
+}
+
+/* YouTube description box & playlist/mix panel */
+html[data-edge-web-backdrop] ytd-watch-metadata #description-inner {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-edge-web-backdrop] #description.ytd-watch-metadata,
+html[data-edge-web-backdrop] ytd-playlist-panel-renderer #container {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(#050508, #050508) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * UNIVERSAL HOVER: REPLACE GREY HOVER WITH 1px INFINITY / GALAXY ORBIT BORDER
+ * Applies across YouTube, YouTube Music, Google, and EVERY website!
+ * ---------------------------------------------------------------------------- */
+
+html[data-edge-web-backdrop] tp-yt-paper-item,
+html[data-edge-web-backdrop] [role="menuitem"],
+html[data-edge-web-backdrop] [role="option"],
+html[data-edge-web-backdrop] [role="tab"],
+html[data-edge-web-backdrop] [role="treeitem"],
+html[data-edge-web-backdrop] .G43f7e li,
+html[data-edge-web-backdrop] .ytSuggestionComponentSuggestion,
+html[data-edge-web-backdrop][data-edge-host="google-widget"] a {
+  border: 1px solid transparent !important;
+  box-sizing: border-box !important;
+}
+
+/* Static 1px Infinity hover fallback (even when Animar no Hover is Off) */
+html[data-edge-web-backdrop] ytd-guide-entry-renderer:hover tp-yt-paper-item,
+html[data-edge-web-backdrop] ytmusic-guide-entry-renderer:hover tp-yt-paper-item,
+html[data-edge-web-backdrop] ytd-mini-guide-entry-renderer:hover,
+html[data-edge-web-backdrop] tp-yt-paper-item:hover,
+html[data-edge-web-backdrop] ytd-compact-link-renderer:hover,
+html[data-edge-web-backdrop] ytd-menu-service-item-renderer:hover,
+html[data-edge-web-backdrop] ytd-menu-navigation-item-renderer:hover,
+html[data-edge-web-backdrop] ytmusic-menu-navigation-item-renderer:hover,
+html[data-edge-web-backdrop] ytmusic-menu-service-item-renderer:hover,
+html[data-edge-web-backdrop] yt-chip-cloud-chip-renderer #chip-container:hover,
+html[data-edge-web-backdrop] chip-shape button:hover,
+html[data-edge-web-backdrop] ytmusic-chip-cloud-chip-renderer a.yt-simple-endpoint:hover,
+html[data-edge-web-backdrop] .G43f7e li:hover,
+html[data-edge-web-backdrop] .sbhl,
+html[data-edge-web-backdrop] .ytSuggestionComponentSuggestion:hover,
+html[data-edge-web-backdrop][data-edge-host="google-widget"] a:hover,
+html[data-edge-web-backdrop] [role="menuitem"]:hover,
+html[data-edge-web-backdrop] [role="option"]:hover,
+html[data-edge-web-backdrop] [role="tab"]:hover,
+html[data-edge-web-backdrop] [role="treeitem"]:hover,
+html[data-edge-web-backdrop] a[role="button"]:hover,
+html[data-edge-web-backdrop] [role="button"]:not(.ytp-button):not([class*="ytp-"]):hover,
+html[data-edge-web-backdrop] input[type="submit"]:hover,
+html[data-edge-web-backdrop] input[type="button"]:hover,
+html[data-edge-web-backdrop] nav a:not(#logo):not([aria-label*="Início"]):not([aria-label*="Home"]):hover,
+html[data-edge-web-backdrop] aside a:not(#logo):hover,
+html[data-edge-web-backdrop][data-edge-host="universal"] header a:not([href="/"]):hover,
+html[data-edge-web-backdrop] button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.20) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="google-widget"] a:hover {
+  border-radius: 14px !important;
+}
+
+html[data-edge-web-backdrop] .G43f7e li:hover,
+html[data-edge-web-backdrop] .sbhl,
+html[data-edge-web-backdrop] .ytSuggestionComponentSuggestion:hover,
+html[data-edge-web-backdrop] [role="menuitem"]:hover,
+html[data-edge-web-backdrop] [role="option"]:hover,
+html[data-edge-web-backdrop] [role="treeitem"]:hover,
+html[data-edge-web-backdrop][data-edge-host="universal"] nav a:hover,
+html[data-edge-web-backdrop][data-edge-host="universal"] aside a:hover,
+html[data-edge-web-backdrop][data-edge-host="universal"] header a:not([href="/"]):hover {
+  border-radius: 10px !important;
+}
+
+/* 360° Galaxy Orbit animation on ANY hovered/focused gradient element across EVERY site */
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="search"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="search"]:focus,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[role="searchbox"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[role="searchbox"]:focus,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="search"] input:not([type="hidden"]):hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="search"] input:not([type="hidden"]):focus,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[placeholder*="Pesquis" i]:hover,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[placeholder*="Pesquis" i]:focus,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[placeholder*="Search" i]:hover,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] input[placeholder*="Search" i]:focus,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .RNNXgb:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #container.ytd-searchbox:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytSearchboxComponentInputBox:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytSearchboxComponentSearchButton:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] button.ytSearchboxComponentSearchButton:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #search-icon-legacy:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #voice-search-button yt-button-shape button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-button-renderer#voice-search-button button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-notification-topbar-button-renderer button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-infinity-pill="1"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-infinity-circle="1"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="submit"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] input[type="button"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] a[role="button"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="button"]:not(.ytp-button):not([class*="ytp-"]):hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-guide-entry-renderer:hover tp-yt-paper-item,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-guide-entry-renderer:hover tp-yt-paper-item,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-mini-guide-entry-renderer:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] tp-yt-paper-item:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-compact-link-renderer:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-menu-service-item-renderer:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-menu-navigation-item-renderer:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-menu-navigation-item-renderer:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-menu-service-item-renderer:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] yt-chip-cloud-chip-renderer #chip-container:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] chip-shape button:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-chip-cloud-chip-renderer a.yt-simple-endpoint:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .G43f7e li:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytSuggestionComponentSuggestion:hover,
+html[data-edge-web-backdrop][data-edge-host="google-widget"][data-edge-gradient-anim="on"] a:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="menuitem"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="option"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="tab"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [role="treeitem"]:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] nav a:not(#logo):not([aria-label*="Início"]):not([aria-label*="Home"]):hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] aside a:not(#logo):hover,
+html[data-edge-web-backdrop][data-edge-host="universal"][data-edge-gradient-anim="on"] header a:not([href="/"]):hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] button:not(.ytp-button):not([class*="ytp-"]):not(.yt-spec-button-shape-next--icon-only-default):hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #description.ytd-watch-metadata:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-playlist-panel-renderer #container:hover,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytmusic-search-box .search-box:hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    conic-gradient(from var(--edge-angle), #0a0616 0deg, #1d113d 65deg, #4d7cfe 135deg, #00e5ff 185deg, #b845ff 238deg, #ff2e93 290deg, #1d113d 338deg, #0a0616 360deg) border-box !important;
+  box-shadow: 0 0 11px rgba(0, 229, 255, 0.26) !important;
+  animation: edgeGalaxyOrbit 2.0s linear infinite !important;
+}
+
+/* Keep inner Like/Dislike buttons, video player controls, inner search inputs & logos clean */
+html[data-edge-web-backdrop] segmented-like-dislike-button-view-model button:hover,
+html[data-edge-web-backdrop] like-button-view-model button:hover,
+html[data-edge-web-backdrop] dislike-button-view-model button:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+html[data-edge-web-backdrop] .html5-video-player button:hover,
+html[data-edge-web-backdrop] .RNNXgb input:hover,
+html[data-edge-web-backdrop] .RNNXgb input:focus,
+html[data-edge-web-backdrop] ytd-searchbox input:hover,
+html[data-edge-web-backdrop] ytd-searchbox input:focus,
+html[data-edge-web-backdrop] .ytSearchboxComponentInputBox input:hover,
+html[data-edge-web-backdrop] .ytSearchboxComponentInputBox input:focus,
+html[data-edge-web-backdrop] ytmusic-search-box input:hover,
+html[data-edge-web-backdrop] ytmusic-search-box input:focus,
+html[data-edge-web-backdrop] ytd-topbar-logo-renderer a:hover,
+html[data-edge-web-backdrop] ytmusic-nav-bar a.ytmusic-nav-bar:hover {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* Hover animation on Gmail / Imagens gradient underline */
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-nav-link="1"]:hover::after,
+html[data-edge-web-backdrop][data-edge-host="google"][data-edge-gradient-anim="on"] a[href*="mail.google.com"]:hover::after,
+html[data-edge-web-backdrop][data-edge-host="google"][data-edge-gradient-anim="on"] a[href*="imghp"]:hover::after {
+  background: linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93, #00e5ff) !important;
+  background-size: 200% 100% !important;
+  animation: edgeBarFlow 1.6s linear infinite !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * UNIVERSAL VIDEO & AUDIO PROGRESS BARS — INFINITY GRADIENT
+ * (YouTube, YouTube Music, Twitch, Video.js, Plyr, JWPlayer & HTML5 <progress>)
+ * ---------------------------------------------------------------------------- */
+html[data-edge-web-backdrop] .ytp-play-progress,
+html[data-edge-web-backdrop] .ytp-swatch-background-color,
+html[data-edge-web-backdrop] #progress.ytd-thumbnail-overlay-resume-playback-renderer,
+html[data-edge-web-backdrop] #progress-bar.ytmusic-player-bar #primaryProgress,
+html[data-edge-web-backdrop] tp-yt-paper-slider#progress-bar #primaryProgress,
+html[data-edge-web-backdrop] #primaryProgress.tp-yt-paper-progress,
+html[data-edge-web-backdrop] .vjs-play-progress,
+html[data-edge-web-backdrop] .plyr__progress__played,
+html[data-edge-web-backdrop] .jw-progress,
+html[data-edge-web-backdrop] progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) !important;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.45) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] .ytp-progress-bar-container:hover .ytp-play-progress,
+html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #progress-bar.ytmusic-player-bar:hover #primaryProgress {
+  background: linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93, #00e5ff) !important;
+  background-size: 200% 100% !important;
+  animation: edgeBarFlow 1.8s linear infinite !important;
+}
+
+html[data-edge-web-backdrop] .ytp-scrubber-button,
+html[data-edge-web-backdrop] #progress-bar.ytmusic-player-bar #sliderKnobInner,
+html[data-edge-web-backdrop] tp-yt-paper-slider#progress-bar .slider-knob-inner,
+html[data-edge-web-backdrop] input[type="range"]::-webkit-slider-thumb {
+  background: linear-gradient(135deg, #00e5ff, #b845ff, #ff2e93) !important;
+  border-color: #00e5ff !important;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.75) !important;
+}
+
+html[data-edge-web-backdrop] .ytp-hover-progress {
+  background: rgba(77, 124, 254, 0.42) !important;
+}
+
+html[data-edge-web-backdrop] .ytp-load-progress {
+  background: rgba(255, 255, 255, 0.24) !important;
+}
+
+/* Sleek OLED scrollbar across all websites */
+html[data-edge-web-backdrop] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html[data-edge-web-backdrop] ::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+html[data-edge-web-backdrop] ::-webkit-scrollbar-thumb {
+  background: #23232c;
+  border-radius: 999px;
+}
+
+html[data-edge-web-backdrop] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93);
+}
+
+/* Floating menus & dialogs */
+html[data-edge-web-backdrop="oled"] ytd-multi-page-menu-renderer,
+html[data-edge-web-backdrop="oled"] tp-yt-paper-dialog,
+html[data-edge-web-backdrop="oled"] ytd-popup-container tp-yt-iron-dropdown,
+html[data-edge-web-backdrop="oled"] ytmusic-menu-popup-renderer {
+  background-color: #050507 !important;
+  border: 1px solid rgba(157, 78, 221, 0.30) !important;
+}
+
+html[data-edge-web-backdrop="acrylic"] ytd-multi-page-menu-renderer,
+html[data-edge-web-backdrop="acrylic"] tp-yt-paper-dialog,
+html[data-edge-web-backdrop="acrylic"] ytd-popup-container tp-yt-iron-dropdown,
+html[data-edge-web-backdrop="acrylic"] ytmusic-menu-popup-renderer {
+  background-color: rgba(10, 12, 20, 0.84) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(157, 78, 221, 0.30) !important;
+}

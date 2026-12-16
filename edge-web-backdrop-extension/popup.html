@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edge Infinity</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      width: 248px;
+      background: #000000;
+      color: #f3f3f3;
+      font-family: "Segoe UI Variable", "Segoe UI", sans-serif;
+      font-size: 13px;
+    }
+    .hdr {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .hdr img {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      background: linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .sub {
+      margin: 1px 0 0 0;
+      color: #8c8c8c;
+      font-size: 11px;
+    }
+    .btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      border: 1px solid #222228;
+      border-radius: 9px;
+      background: #0b0b0f;
+      color: #e8e8e8;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover {
+      background:
+        linear-gradient(#0b0b0f, #0b0b0f) padding-box,
+        linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box;
+      border-color: transparent;
+    }
+    .btn.active {
+      background:
+        linear-gradient(#101018, #101018) padding-box,
+        linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box;
+      border-color: transparent;
+      font-weight: 600;
+      box-shadow: 0 0 10px rgba(77, 124, 254, 0.22);
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid #555;
+    }
+    .dot.default { background: #303030; }
+    .dot.oled { background: #000000; border-color: #777; }
+    .dot.acrylic { background: linear-gradient(135deg, rgba(160,190,255,0.6), rgba(40,40,50,0.4)); }
+    .note {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #7a7a7a;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <img src="icons/icon48.png" alt="Edge Infinity" />
+    <div>
+      <h1>Edge Infinity</h1>
+      <p class="sub">por Juliano Mendonça</p>
+    </div>
+  </div>
+  <button class="btn" data-mode="default">
+    <span>Padrão (Original)</span>
+    <span class="dot default"></span>
+  </button>
+  <button class="btn" data-mode="oled">
+    <span>Full OLED (#000000)</span>
+    <span class="dot oled"></span>
+  </button>
+  <button class="btn" data-mode="acrylic">
+    <span>Acrylic (Transparente)</span>
+    <span class="dot acrylic"></span>
+  </button>
+  <button class="btn" id="animToggle">
+    <span>Animar no Hover</span>
+    <span id="animStatus" style="font-size:11px;color:#00e5ff;">Ligado</span>
+  </button>
+  <div class="note">
+    Para <b>Acrylic</b> na web, deixe <b>Web page background = Acrylic</b> no mod <b>Edge Infinity</b> do Windhawk.
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
