@@ -78,6 +78,23 @@ html[data-edge-web-backdrop="oled"] body {
   --gm3-sys-color-surface-container-high: #000000 !important;
   --gm3-sys-color-surface-container-highest: #050507 !important;
   --mdc-theme-surface: #000000 !important;
+  /* Gemini (gemini.google.com) Material / Bard tokens */
+  --gem-sys-color--surface: #000000 !important;
+  --gem-sys-color--surface-dim: #000000 !important;
+  --gem-sys-color--surface-bright: #050507 !important;
+  --gem-sys-color--surface-container-lowest: #000000 !important;
+  --gem-sys-color--surface-container-low: #000000 !important;
+  --gem-sys-color--surface-container: #000000 !important;
+  --gem-sys-color--surface-container-high: #000000 !important;
+  --gem-sys-color--surface-container-highest: #050507 !important;
+  --bard-color-sidenav-background: #000000 !important;
+  --bard-color-surface: #000000 !important;
+  --bard-color-surface-container: #000000 !important;
+  --bard-color-surface-container-low: #000000 !important;
+  --bard-color-surface-container-high: #000000 !important;
+  --mat-sidenav-container-background-color: #000000 !important;
+  --mat-sidenav-content-background-color: #000000 !important;
+  --mat-sidenav-scrim-color: rgba(0, 0, 0, 0.75) !important;
   --bgColor-default: #000000 !important;
   --bgColor-muted: #050505 !important;
   --color-canvas-default: #000000 !important;
@@ -500,6 +517,136 @@ html[data-edge-web-backdrop][data-edge-host="gmail"] .bAw [role="button"]:hover 
   background: rgba(255, 255, 255, 0.08) !important;
   box-shadow: 0 0 0 1px rgba(77, 124, 254, 0.75), 0 0 8px rgba(0, 229, 255, 0.25) !important;
   border: none !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * GEMINI (gemini.google.com) DEDICATED FULL OLED, ACRYLIC & INFINITY BORDERS
+ * ---------------------------------------------------------------------------- */
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] body,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-app,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] main,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] bard-sidenav-container,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] bard-sidenav,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] bard-sidenav-content,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] side-navigation-content,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] mat-sidenav-container,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] mat-sidenav,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] mat-sidenav-content,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .mat-drawer,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .mat-drawer-inner-container,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .mat-drawer-container,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .sidenav-with-history-container,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .side-nav-container,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .overflow-container,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .desktop-ogb-buffer,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] top-bar-actions,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] boq-onegooglebar,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .bottom-container,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .input-gradient,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] side-nav-action-button,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] side-nav-action-button button,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] side-nav-action-button a,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-test-id="new-chat-button"],
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-test-id="temp-chat-button"],
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] bard-sidenav button,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] bard-sidenav a,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .side-nav-entry-button,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .conversation {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gemini"] chat-app,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gemini"] bard-sidenav-container,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gemini"] bard-sidenav,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gemini"] bard-sidenav-content,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gemini"] side-navigation-content,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gemini"] mat-sidenav-container,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gemini"] mat-sidenav,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gemini"] .mat-drawer,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gemini"] .mat-drawer-inner-container,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gemini"] .sidenav-with-history-container,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gemini"] .input-gradient,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gemini"] side-nav-action-button button,
+html[data-edge-web-backdrop="acrylic"][data-edge-host="gemini"] side-nav-action-button a {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Gemini sidebar items: clean 1px transparent border at rest (no jump), fixed Infinity on active/selected */
+html[data-edge-web-backdrop][data-edge-host="gemini"] bard-sidenav button,
+html[data-edge-web-backdrop][data-edge-host="gemini"] bard-sidenav a,
+html[data-edge-web-backdrop][data-edge-host="gemini"] .conversation,
+html[data-edge-web-backdrop][data-edge-host="gemini"] .side-nav-entry-button {
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gemini"] .conversation.selected,
+html[data-edge-web-backdrop][data-edge-host="gemini"] bard-sidenav .active,
+html[data-edge-web-backdrop][data-edge-host="gemini"] bard-sidenav [aria-current="page"],
+html[data-edge-web-backdrop][data-edge-host="gemini"] bard-sidenav [aria-selected="true"] {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.20) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gemini"] bard-sidenav .mat-mdc-button-persistent-ripple::before,
+html[data-edge-web-backdrop][data-edge-host="gemini"] bard-sidenav .mdc-button__ripple {
+  background: transparent !important;
+  opacity: 0 !important;
+}
+
+/* Gemini Search bar ("Pesquisar") AND main Prompt box ("Peça ao Gemini"): single unbroken Infinity pill */
+html[data-edge-web-backdrop][data-edge-host="gemini"] [data-test-id="search-nav-button"],
+html[data-edge-web-backdrop][data-edge-host="gemini"] side-nav-search-button button,
+html[data-edge-web-backdrop][data-edge-host="gemini"] search-bar,
+html[data-edge-web-backdrop][data-edge-host="gemini"] .search-input-container,
+html[data-edge-web-backdrop][data-edge-host="gemini"] .text-input-field,
+html[data-edge-web-backdrop][data-edge-host="gemini"] fieldset.input-area {
+  background:
+    linear-gradient(var(--edge-pill-bg, #050508), var(--edge-pill-bg, #050508)) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 28px !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 0 10px rgba(77, 124, 254, 0.18) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gemini"] input-area-v2 .input-area-container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep Gemini inner search/prompt inputs & editors completely clean (no double box) */
+html[data-edge-web-backdrop][data-edge-host="gemini"] .text-input-field input,
+html[data-edge-web-backdrop][data-edge-host="gemini"] .text-input-field textarea,
+html[data-edge-web-backdrop][data-edge-host="gemini"] .text-input-field .ql-editor,
+html[data-edge-web-backdrop][data-edge-host="gemini"] .search-bar-container input,
+html[data-edge-web-backdrop][data-edge-host="gemini"] .search-input-container input,
+html[data-edge-web-backdrop][data-edge-host="gemini"] search-bar input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Gemini sidebar hover & search/prompt hover/focus -> 360° Galaxy Orbit */
+html[data-edge-web-backdrop][data-edge-host="gemini"] bard-sidenav button:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"] bard-sidenav a:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"] .conversation:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"] .side-nav-entry-button:hover {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.22) !important;
 }
 
 /* ----------------------------------------------------------------------------
@@ -940,6 +1087,19 @@ html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on
 html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .T-I.T-I-KE.L3:hover,
 html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .TO:hover,
 html[data-edge-web-backdrop][data-edge-host="gmail"][data-edge-gradient-anim="on"] .aim:hover .TO,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] bard-sidenav button:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] bard-sidenav a:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] .conversation:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] .side-nav-entry-button:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] [data-test-id="search-nav-button"]:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] search-bar:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] search-bar:focus-within,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] .search-input-container:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] .search-input-container:focus-within,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] .text-input-field:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] .text-input-field:focus-within,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] fieldset.input-area:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] fieldset.input-area:focus-within,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] #voice-search-button yt-button-shape button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-button-renderer#voice-search-button button:hover,
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] ytd-notification-topbar-button-renderer button:hover,
