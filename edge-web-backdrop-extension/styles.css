@@ -602,7 +602,16 @@ html[data-edge-web-backdrop][data-edge-host="gemini"] bard-sidenav .mdc-button__
   opacity: 0 !important;
 }
 
-/* Gemini Search bar ("Pesquisar") AND main Prompt box ("Peça ao Gemini"): single unbroken Infinity pill */
+/* Hide Gemini ambient blue glow layers in OLED mode */
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-edge-gemini-glow="1"] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Gemini Search bar ("Pesquisar"), main Prompt box ("Peça ao Gemini"), and "Chat"/"Tarefas"/"Baixar app" pills */
+html[data-edge-web-backdrop][data-edge-host="gemini"] [data-edge-gemini-input="1"],
 html[data-edge-web-backdrop][data-edge-host="gemini"] [data-test-id="search-nav-button"],
 html[data-edge-web-backdrop][data-edge-host="gemini"] side-nav-search-button button,
 html[data-edge-web-backdrop][data-edge-host="gemini"] search-bar,
@@ -618,10 +627,27 @@ html[data-edge-web-backdrop][data-edge-host="gemini"] fieldset.input-area {
   box-shadow: 0 0 10px rgba(77, 124, 254, 0.18) !important;
 }
 
+html[data-edge-web-backdrop][data-edge-host="gemini"] [data-edge-gemini-pill="1"] {
+  background:
+    linear-gradient(var(--edge-pill-bg, #06060a), var(--edge-pill-bg, #06060a)) padding-box,
+    linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+  color: #f3f3f3 !important;
+  box-shadow: 0 0 8px rgba(77, 124, 254, 0.18) !important;
+}
+
+html[data-edge-web-backdrop][data-edge-host="gemini"] [data-edge-gemini-input="1"] input,
+html[data-edge-web-backdrop][data-edge-host="gemini"] [data-edge-gemini-input="1"] textarea,
+html[data-edge-web-backdrop][data-edge-host="gemini"] [data-edge-gemini-input="1"] [contenteditable="true"],
+html[data-edge-web-backdrop][data-edge-host="gemini"] [data-edge-gemini-input="1"] [role="textbox"],
+html[data-edge-web-backdrop][data-edge-host="gemini"] [data-edge-gemini-input="1"] button,
 html[data-edge-web-backdrop][data-edge-host="gemini"] input-area-v2 .input-area-container {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
+  outline: none !important;
 }
 
 /* Keep Gemini inner search/prompt inputs & editors completely clean (no double box) */
@@ -1131,6 +1157,9 @@ html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="o
 html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] bard-sidenav a:hover,
 html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] .conversation:hover,
 html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] .side-nav-entry-button:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] [data-edge-gemini-input="1"]:hover,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] [data-edge-gemini-input="1"]:focus-within,
+html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] [data-edge-gemini-pill="1"]:hover,
 html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] [data-test-id="search-nav-button"]:hover,
 html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] search-bar:hover,
 html[data-edge-web-backdrop][data-edge-host="gemini"][data-edge-gradient-anim="on"] search-bar:focus-within,

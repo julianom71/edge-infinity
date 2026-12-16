@@ -8,6 +8,9 @@
   const PILL_ATTR = 'data-edge-infinity-pill';
   const NAV_LINK_ATTR = 'data-edge-nav-link';
   const CIRCLE_ATTR = 'data-edge-infinity-circle';
+  const GEMINI_INPUT_ATTR = 'data-edge-gemini-input';
+  const GEMINI_PILL_ATTR = 'data-edge-gemini-pill';
+  const GEMINI_GLOW_ATTR = 'data-edge-gemini-glow';
 
   const HOST = (location.hostname || '').toLowerCase();
   const PATH = (location.pathname || '').toLowerCase();
@@ -124,8 +127,71 @@
       });
     }
 
-    // 3. Skip generic surface scanner on YouTube, YouTube Music, Gmail & Gemini (fully styled via dedicated CSS).
-    if (IS_YOUTUBE || IS_YT_MUSIC || IS_GMAIL || IS_GEMINI) return;
+    // 3. Dedicated smart DOM scanner for Gemini (resilient to 2026 UI class renames)
+    if (IS_GEMINI) {
+      // 3a. Locate the outer rounded oval around the prompt input ("Peça ao Gemini")
+      const textboxes = rootNode.querySelectorAll('textarea, [contenteditable="true"], [role="textbox"]');
+      textboxes.forEach((tb) => {
+        let cur = tb.parentElement;
+        let best = null;
+        for (let depth = 0; depth < 6 && cur && cur !== document.body; depth++, cur = cur.parentElement) {
+          const r = cur.getBoundingClientRect();
+          const cs = getComputedStyle(cur);
+          const br = parseFloat(cs.borderTopLeftRadius) || 0;
+          if (r.width >= 260 && r.height >= 40 && r.height <= 260 && br >= 16) {
+            best = cur;
+          }
+        }
+        if (best) best.setAttribute(GEMINI_INPUT_ATTR, '1');
+      });
+
+      // 3b. Scan Gemini surfaces, radial blue glow layers, and pill buttons ("Chat", "Tarefas", "Baixar app")
+      const gNodes = rootNode.querySelectorAll('div, header, footer, nav, aside, section, main, button, a, [role="button"], [role="tab"]');
+      for (let i = 0; i < gNodes.length && i < 900; i++) {
+        const el = gNodes[i];
+        if (el.shadowRoot) scanElements(el.shadowRoot, false);
+        if (el.hasAttribute(GEMINI_INPUT_ATTR)) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 18 || rect.height < 18) continue;
+        const cs = getComputedStyle(el);
+        const tag = el.tagName;
+        const role = el.getAttribute('role') || '';
+
+        // Buttons inside main ("Chat", "Tarefas", "Baixar app") — skip controls inside the prompt box
+        if ((tag === 'BUTTON' || role === 'button' || role === 'tab') && !el.closest(`[${GEMINI_INPUT_ATTR}]`) && !el.closest('bard-sidenav, nav, aside')) {
+          const br = parseFloat(cs.borderTopLeftRadius) || 0;
+          const isPillBtn = rect.width >= 44 && rect.width <= 220 && rect.height >= 26 && rect.height <= 52 && (br >= 12 || role === 'tab');
+          if (isPillBtn) {
+            el.setAttribute(GEMINI_PILL_ATTR, '1');
+            continue;
+          }
+        }
+
+        // Hide large ambient blue radial-gradient / blur glow backdrops in OLED mode
+        if (tag === 'DIV' && rect.width >= 220 && rect.height >= 160 && !el.querySelector('textarea, [role="textbox"], button, a')) {
+          const bgImg = cs.backgroundImage || '';
+          const flt = cs.filter || '';
+          if (bgImg.includes('gradient') || flt.includes('blur')) {
+            el.setAttribute(GEMINI_GLOW_ATTR, '1');
+            continue;
+          }
+        }
+
+        // Force any dark-grey/blue-grey containers (top-left header, bottom-left Pro bar, cards) to pure OLED
+        if (tag !== 'BUTTON' && tag !== 'A' && !el.closest(`[${GEMINI_INPUT_ATTR}]`)) {
+          const bgImg = cs.backgroundImage || '';
+          const c = parseRgba(cs.backgroundColor);
+          const isDarkBg = c && c.a >= 0.3 && Math.max(c.r, c.g, c.b) <= 92 && Math.max(c.r, c.g, c.b) >= 6;
+          if (isDarkBg || (bgImg !== 'none' && bgImg.includes('gradient'))) {
+            el.setAttribute(SURFACE_ATTR, '1');
+          }
+        }
+      }
+      return;
+    }
+
+    // 4. Skip generic surface scanner on YouTube, YouTube Music & Gmail (fully styled via dedicated CSS).
+    if (IS_YOUTUBE || IS_YT_MUSIC || IS_GMAIL) return;
 
     // 4. Universal surface & interactive pill scanner across Google and ALL other websites
     const MEDIA_SKIP =
@@ -208,6 +274,9 @@
     document.querySelectorAll(`[${PILL_ATTR}]`).forEach((el) => el.removeAttribute(PILL_ATTR));
     document.querySelectorAll(`[${NAV_LINK_ATTR}]`).forEach((el) => el.removeAttribute(NAV_LINK_ATTR));
     document.querySelectorAll(`[${CIRCLE_ATTR}]`).forEach((el) => el.removeAttribute(CIRCLE_ATTR));
+    document.querySelectorAll(`[${GEMINI_INPUT_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_INPUT_ATTR));
+    document.querySelectorAll(`[${GEMINI_PILL_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_PILL_ATTR));
+    document.querySelectorAll(`[${GEMINI_GLOW_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_GLOW_ATTR));
   }
 
   function runScan() {
