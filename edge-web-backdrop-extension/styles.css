@@ -634,6 +634,54 @@ html[data-edge-web-backdrop][data-edge-host="gmail"] .gH svg {
   opacity: 0.95 !important;
 }
 
+/* Gmail email body (.a3s) & compose editor (.Am) in OLED mode: Pure OLED #000000 background + ALWAYS crisp white text, preserving colored CTA buttons */
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] [data-edge-gmail-body-oled="1"],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s [bgcolor="#ffffff" i],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s [bgcolor="#fff" i],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s [bgcolor="white" i],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s [bgcolor="#f8f9fa" i],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s [bgcolor="#f5f5f5" i],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s [style*="background-color: rgb(255, 255, 255)"],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s [style*="background-color:#fff" i],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s [style*="background-color: #fff" i],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s [style*="background:#fff" i],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s [style*="background: #fff" i] {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s div,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s p,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s span,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s td,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s th,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s li,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s h1,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s h2,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s h3,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s h4,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s b,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s strong,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s font,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s label,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s small,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s blockquote,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .Am,
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .Am * {
+  color: #f4f6fc !important;
+}
+
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s a:not([data-edge-gmail-cta="1"]) {
+  color: #7cc4ff !important;
+}
+
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s [data-edge-gmail-cta="1"],
+html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .a3s [data-edge-gmail-cta="1"] * {
+  color: #ffffff !important;
+}
+
 /* Gmail subject label tag ("Caixa de entrada x") & bottom Reply / Forward ("Responder" / "Encaminhar") pills in OLED */
 html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .ha .hN,
 html[data-edge-web-backdrop="oled"][data-edge-host="gmail"] .ha .hO {

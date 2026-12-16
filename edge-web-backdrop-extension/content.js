@@ -13,6 +13,8 @@
   const GEMINI_GLOW_ATTR = 'data-edge-gemini-glow';
   const GEMINI_PSEUDO_ATTR = 'data-edge-gemini-pseudo';
   const GMAIL_ICON_ATTR = 'data-edge-gmail-icon';
+  const GMAIL_BODY_OLED_ATTR = 'data-edge-gmail-body-oled';
+  const GMAIL_CTA_ATTR = 'data-edge-gmail-cta';
   const UNIV_INPUT_ATTR = 'data-edge-infinity-input';
   const UNIV_HOVER_ATTR = 'data-edge-infinity-hover';
   const NO_FX_ATTR = 'data-edge-no-fx';
@@ -371,6 +373,25 @@
           el.setAttribute(GMAIL_ICON_ATTR, '1');
         }
       }
+
+      // In OLED mode, convert neutral light/grey HTML email surfaces inside .a3s to Pure OLED #000000 while preserving colored CTA buttons
+      if (currentMode === 'oled') {
+        const mailNodes = rootNode.querySelectorAll('.a3s table, .a3s tbody, .a3s tr, .a3s td, .a3s th, .a3s div, .a3s section, .a3s article, .a3s a');
+        for (let i = 0; i < mailNodes.length && i < 1200; i++) {
+          const el = mailNodes[i];
+          const cs = getComputedStyle(el);
+          const bg = parseRgba(cs.backgroundColor);
+          if (el.tagName === 'A') {
+            if (bg && bg.a >= 0.45 && !isLightNeutral(bg) && !(bg.r === 0 && bg.g === 0 && bg.b === 0)) {
+              el.setAttribute(GMAIL_CTA_ATTR, '1');
+            }
+            continue;
+          }
+          if (bg && bg.a >= 0.35 && (isLightNeutral(bg) || isDarkNeutral(bg, 105))) {
+            el.setAttribute(GMAIL_BODY_OLED_ATTR, '1');
+          }
+        }
+      }
       return;
     }
 
@@ -517,6 +538,8 @@
     document.querySelectorAll(`[${GEMINI_GLOW_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_GLOW_ATTR));
     document.querySelectorAll(`[${GEMINI_PSEUDO_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_PSEUDO_ATTR));
     document.querySelectorAll(`[${GMAIL_ICON_ATTR}]`).forEach((el) => el.removeAttribute(GMAIL_ICON_ATTR));
+    document.querySelectorAll(`[${GMAIL_BODY_OLED_ATTR}]`).forEach((el) => el.removeAttribute(GMAIL_BODY_OLED_ATTR));
+    document.querySelectorAll(`[${GMAIL_CTA_ATTR}]`).forEach((el) => el.removeAttribute(GMAIL_CTA_ATTR));
     document.querySelectorAll(`[${UNIV_INPUT_ATTR}]`).forEach((el) => el.removeAttribute(UNIV_INPUT_ATTR));
     document.querySelectorAll(`[${UNIV_HOVER_ATTR}]`).forEach((el) => el.removeAttribute(UNIV_HOVER_ATTR));
     document.querySelectorAll(`[${NO_FX_ATTR}]`).forEach((el) => el.removeAttribute(NO_FX_ATTR));
