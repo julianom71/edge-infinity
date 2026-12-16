@@ -11,6 +11,7 @@
   const GEMINI_INPUT_ATTR = 'data-edge-gemini-input';
   const GEMINI_PILL_ATTR = 'data-edge-gemini-pill';
   const GEMINI_GLOW_ATTR = 'data-edge-gemini-glow';
+  const GEMINI_PSEUDO_ATTR = 'data-edge-gemini-pseudo';
   const GMAIL_ICON_ATTR = 'data-edge-gmail-icon';
   const UNIV_INPUT_ATTR = 'data-edge-infinity-input';
   const UNIV_HOVER_ATTR = 'data-edge-infinity-hover';
@@ -29,6 +30,19 @@
 
   let currentMode = 'default';
   let scanTimer = null;
+  const trackedShadows = new Set();
+
+  function ensureShadowOledStyle(sr) {
+    if (!sr || sr.querySelector('style[data-edge-shadow-style="1"]')) return;
+    const st = document.createElement('style');
+    st.setAttribute('data-edge-shadow-style', '1');
+    st.textContent =
+      '[data-edge-gemini-glow="1"]{display:none!important;opacity:0!important;visibility:hidden!important;}' +
+      '[data-edge-gemini-pseudo="1"]::before,[data-edge-gemini-pseudo="1"]::after{background:transparent!important;background-image:none!important;filter:none!important;box-shadow:none!important;opacity:0!important;}' +
+      '[data-edge-oled-surface="1"]{background:#000000!important;background-color:#000000!important;background-image:none!important;box-shadow:none!important;}';
+    sr.appendChild(st);
+    trackedShadows.add(sr);
+  }
 
   function tagHost() {
     const root = document.documentElement;
@@ -130,7 +144,7 @@
       });
     }
 
-    // 3. Dedicated smart DOM scanner for Gemini (resilient to 2026 UI class renames)
+    // 3. Dedicated smart DOM scanner for Gemini (resilient to 2026 UI class renames & ambient blue glow)
     if (IS_GEMINI) {
       // 3a. Locate the outer rounded oval around the prompt input ("Peça ao Gemini")
       const textboxes = rootNode.querySelectorAll('textarea, [contenteditable="true"], [role="textbox"]');
@@ -148,48 +162,86 @@
         if (best) best.setAttribute(GEMINI_INPUT_ATTR, '1');
       });
 
-      // 3b. Scan Gemini surfaces, blue ambient glow layers/canvases, and pill buttons ("Chat", "Tarefas", "Baixar app")
-      const gNodes = rootNode.querySelectorAll('div, header, footer, nav, aside, section, main, canvas, chat-window, chat-window-content, infinite-scroller, button, a, [role="button"], [role="tab"]');
-      for (let i = 0; i < gNodes.length && i < 1100; i++) {
+      // 3b. Scan ALL Gemini nodes (including custom Angular tags, svg, img, video, canvas, shadow DOM)
+      const gNodes = rootNode.querySelectorAll('*');
+      for (let i = 0; i < gNodes.length && i < 4500; i++) {
         const el = gNodes[i];
-        if (el.shadowRoot) scanElements(el.shadowRoot, false);
+        if (el.shadowRoot) {
+          if (currentMode === 'oled') ensureShadowOledStyle(el.shadowRoot);
+          scanElements(el.shadowRoot, false);
+        }
+        const tag = el.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'META' || tag === 'HEAD' || tag === 'HTML' || tag === 'BR' || tag === 'PATH' || tag === 'G' || tag === 'DEFS' || tag === 'STOP') continue;
         if (el.hasAttribute(GEMINI_INPUT_ATTR)) continue;
         const rect = el.getBoundingClientRect();
         if (rect.width < 18 || rect.height < 18) continue;
         const cs = getComputedStyle(el);
-        const tag = el.tagName;
         const role = el.getAttribute('role') || '';
 
-        // Buttons inside main ("Chat", "Tarefas", "Baixar app") — skip controls inside the prompt box
-        if ((tag === 'BUTTON' || role === 'button' || role === 'tab') && !el.closest(`[${GEMINI_INPUT_ATTR}]`) && !el.closest('bard-sidenav, nav, aside')) {
+        // Buttons & pill links inside main/header ("Chat", "Tarefas", "Baixar app") — skip prompt box & sidebar
+        if ((tag === 'BUTTON' || tag === 'A' || role === 'button' || role === 'tab') && !el.closest(`[${GEMINI_INPUT_ATTR}]`) && !el.closest('bard-sidenav, nav, aside, message-content, model-response')) {
           const br = parseFloat(cs.borderTopLeftRadius) || 0;
-          const isPillBtn = rect.width >= 44 && rect.width <= 220 && rect.height >= 26 && rect.height <= 52 && (br >= 12 || role === 'tab');
+          const bgC = parseRgba(cs.backgroundColor);
+          const isStyledLink = tag !== 'A' || (br >= 12 && bgC && bgC.a >= 0.4);
+          const isPillBtn = isStyledLink && rect.width >= 44 && rect.width <= 220 && rect.height >= 26 && rect.height <= 52 && (br >= 12 || role === 'tab');
           if (isPillBtn) {
             el.setAttribute(GEMINI_PILL_ATTR, '1');
             continue;
           }
         }
 
-        // Hide large decorative blue glow backdrops or background canvases in OLED mode
-        if ((tag === 'DIV' || tag === 'CANVAS') && rect.width >= 220 && rect.height >= 160 && !el.querySelector('textarea, [role="textbox"], button, a')) {
-          const bgImg = cs.backgroundImage || '';
-          const flt = cs.filter || '';
-          const isBgCanvas = tag === 'CANVAS' && (cs.position === 'absolute' || cs.position === 'fixed' || cs.pointerEvents === 'none');
-          if (bgImg.includes('gradient') || flt.includes('blur') || isBgCanvas) {
+        // Skip user/model chat message media so generated images or code previews stay intact
+        const inMessage = !!el.closest('message-content, model-response, user-query, .response-content, .code-block');
+
+        // Kill ANY large decorative ambient blue glow layer: <canvas>, <svg>, <img>, <video>, blurred/gradient orbs
+        if (!inMessage && rect.width >= 150 && rect.height >= 100) {
+          const bgImg = cs.backgroundImage || 'none';
+          const flt = cs.filter || 'none';
+          const bgC = parseRgba(cs.backgroundColor);
+          const parentPos = el.parentElement ? getComputedStyle(el.parentElement).position : '';
+          const isPositionedBg = cs.position === 'fixed' || cs.position === 'absolute' || parentPos === 'fixed' || parentPos === 'absolute' || cs.pointerEvents === 'none';
+
+          if (tag === 'CANVAS' && (isPositionedBg || (rect.width >= vw * 0.3 && rect.height >= vh * 0.25))) {
             el.setAttribute(GEMINI_GLOW_ATTR, '1');
             continue;
           }
+          if (tag === 'SVG' && rect.width >= 220 && rect.height >= 140 && (el.querySelector('radialGradient, linearGradient, feGaussianBlur') || isPositionedBg)) {
+            el.setAttribute(GEMINI_GLOW_ATTR, '1');
+            continue;
+          }
+          if ((tag === 'IMG' || tag === 'VIDEO') && rect.width >= 260 && rect.height >= 160 && isPositionedBg) {
+            el.setAttribute(GEMINI_GLOW_ATTR, '1');
+            continue;
+          }
+
+          const isLeafDecor = !el.querySelector('textarea, input, [role="textbox"], button, a, img, video') && (el.textContent || '').trim().length === 0;
+          if (isLeafDecor && tag !== 'BUTTON' && tag !== 'A' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+            const hasBlueTint = bgC && bgC.a >= 0.03 && (bgC.b > bgC.r + 6 || Math.max(bgC.r, bgC.g, bgC.b) >= 6);
+            const hasShadowGlow = cs.boxShadow && cs.boxShadow !== 'none' && rect.width >= 180;
+            if (bgImg !== 'none' || flt.includes('blur') || hasShadowGlow || (isPositionedBg && hasBlueTint)) {
+              el.setAttribute(GEMINI_GLOW_ATTR, '1');
+              continue;
+            }
+          }
         }
 
-        // Force any dark-grey/dark-blue containers & gradient backdrops (including ::before/::after) to pure OLED
-        if (tag !== 'BUTTON' && tag !== 'A' && tag !== 'CANVAS' && !el.closest(`[${GEMINI_INPUT_ATTR}]`)) {
-          const bgImg = cs.backgroundImage || '';
-          const beforeBg = getComputedStyle(el, '::before').backgroundImage || '';
-          const afterBg = getComputedStyle(el, '::after').backgroundImage || '';
+        // Strip gradient / blur / blue-glow ::before & ::after pseudo-elements on ANY Gemini container
+        if (!inMessage && tag !== 'BUTTON' && tag !== 'A' && tag !== 'SVG' && tag !== 'IMG' && tag !== 'CANVAS' && !el.closest(`[${GEMINI_INPUT_ATTR}]`) && !el.closest(`[${GEMINI_PILL_ATTR}]`)) {
+          const beforeCs = getComputedStyle(el, '::before');
+          const afterCs = getComputedStyle(el, '::after');
+          const hasPseudoGlow =
+            (beforeCs.content !== 'none' && (beforeCs.backgroundImage !== 'none' || (beforeCs.filter || '').includes('blur') || !!parseRgba(beforeCs.backgroundColor))) ||
+            (afterCs.content !== 'none' && (afterCs.backgroundImage !== 'none' || (afterCs.filter || '').includes('blur') || !!parseRgba(afterCs.backgroundColor)));
+          if (hasPseudoGlow && rect.width >= 120 && rect.height >= 60) {
+            el.setAttribute(GEMINI_PSEUDO_ATTR, '1');
+          }
+
+          // Force dark-grey, dark-blue, radial-gradient, or url() backdrop containers to pure OLED #000000
+          const bgImg = cs.backgroundImage || 'none';
           const c = parseRgba(cs.backgroundColor);
-          const isDarkOrBlueBg = c && c.a >= 0.25 && c.r <= 92 && c.g <= 96 && c.b <= 145 && Math.max(c.r, c.g, c.b) >= 4;
-          const hasGrad = bgImg.includes('gradient') || beforeBg.includes('gradient') || afterBg.includes('gradient');
-          if (isDarkOrBlueBg || hasGrad) {
+          const isDarkOrBlueBg = c && c.a >= 0.08 && Math.max(c.r, c.g, c.b) >= 4 && ((c.r <= 96 && c.g <= 104 && c.b <= 170) || (c.b > c.r + 12 && c.r <= 110));
+          const hasBgDecor = bgImg !== 'none' && rect.width >= 140 && rect.height >= 60;
+          if (isDarkOrBlueBg || hasBgDecor) {
             el.setAttribute(SURFACE_ATTR, '1');
           }
         }
@@ -324,9 +376,19 @@
     document.querySelectorAll(`[${GEMINI_INPUT_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_INPUT_ATTR));
     document.querySelectorAll(`[${GEMINI_PILL_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_PILL_ATTR));
     document.querySelectorAll(`[${GEMINI_GLOW_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_GLOW_ATTR));
+    document.querySelectorAll(`[${GEMINI_PSEUDO_ATTR}]`).forEach((el) => el.removeAttribute(GEMINI_PSEUDO_ATTR));
     document.querySelectorAll(`[${GMAIL_ICON_ATTR}]`).forEach((el) => el.removeAttribute(GMAIL_ICON_ATTR));
     document.querySelectorAll(`[${UNIV_INPUT_ATTR}]`).forEach((el) => el.removeAttribute(UNIV_INPUT_ATTR));
     document.querySelectorAll(`[${UNIV_HOVER_ATTR}]`).forEach((el) => el.removeAttribute(UNIV_HOVER_ATTR));
+    trackedShadows.forEach((sr) => {
+      sr.querySelectorAll('style[data-edge-shadow-style="1"]').forEach((s) => s.remove());
+      sr.querySelectorAll(`[${SURFACE_ATTR}],[${GEMINI_GLOW_ATTR}],[${GEMINI_PSEUDO_ATTR}]`).forEach((el) => {
+        el.removeAttribute(SURFACE_ATTR);
+        el.removeAttribute(GEMINI_GLOW_ATTR);
+        el.removeAttribute(GEMINI_PSEUDO_ATTR);
+      });
+    });
+    trackedShadows.clear();
   }
 
   function runScan() {

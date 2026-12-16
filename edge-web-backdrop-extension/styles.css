@@ -605,25 +605,28 @@ html[data-edge-web-backdrop][data-edge-host="gemini"] bard-sidenav .mdc-button__
   opacity: 0 !important;
 }
 
-/* Hide Gemini ambient blue glow layers, background canvases, and ::before/::after gradient halos in OLED mode */
-html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-edge-gemini-glow="1"] {
+/* Hide Gemini ambient blue glow layers, background canvases/SVGs/blurs, and ::before/::after gradient halos in OLED mode */
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-edge-gemini-glow="1"],
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [class*="aurora" i],
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [class*="ambient" i],
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [class*="background-gradient" i],
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [class*="backdrop-gradient" i],
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] zero-state canvas,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] zero-state-v2 canvas,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] modular-zero-state canvas {
+  display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;
   background: transparent !important;
   background-image: none !important;
 }
 
-html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-window,
-html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-window-content,
-html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] infinite-scroller,
-html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] zero-state,
-html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] zero-state-v2,
-html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .chat-history,
-html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .conversation-container,
-html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .content-container,
-html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-edge-oled-surface="1"],
-html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-edge-oled-surface="1"]::before,
-html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-edge-oled-surface="1"]::after,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-edge-gemini-pseudo="1"]::before,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-edge-gemini-pseudo="1"]::after,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] body::before,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] body::after,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] app-root::before,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] app-root::after,
 html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] main::before,
 html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] main::after,
 html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-app::before,
@@ -631,10 +634,32 @@ html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-app::after,
 html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-window::before,
 html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-window::after,
 html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] bard-sidenav-content::before,
-html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] bard-sidenav-content::after {
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] bard-sidenav-content::after,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] modular-zero-state::before,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] modular-zero-state::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+}
+
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] app-root,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-window,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] chat-window-content,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] infinite-scroller,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] zero-state,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] zero-state-v2,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] modular-zero-state,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .chat-history,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .conversation-container,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] .content-container,
+html[data-edge-web-backdrop="oled"][data-edge-host="gemini"] [data-edge-oled-surface="1"] {
   background: #000000 !important;
   background-color: #000000 !important;
   background-image: none !important;
+  box-shadow: none !important;
 }
 
 /* Gemini Search bar ("Pesquisar"), main Prompt box ("Peça ao Gemini"), and "Chat"/"Tarefas"/"Baixar app" pills */
