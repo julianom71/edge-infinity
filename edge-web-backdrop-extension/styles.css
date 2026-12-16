@@ -501,11 +501,10 @@ html[data-edge-web-backdrop][data-edge-host="gmail"] .aAy[aria-selected="true"]:
   background: linear-gradient(90deg, #00e5ff, #4d7cfe, #b845ff, #ff2e93) !important;
 }
 
-/* Gmail top-right header icons (?, Settings, Gemini, 9-dots) & right companion bar — crisp 1px circular Galaxy Orbit on hover, ZERO overlap */
+/* Gmail top-right header icons (?, Settings, Gemini, 9-dots) & right companion bar — crisp 1px circular Galaxy Orbit centered around icon, ZERO offset/overlap */
 html[data-edge-web-backdrop][data-edge-host="gmail"] [data-edge-gmail-icon="1"] {
   border: 1px solid transparent !important;
   border-radius: 50% !important;
-  box-sizing: border-box !important;
 }
 
 html[data-edge-web-backdrop][data-edge-host="gmail"] [data-edge-gmail-icon="1"] * {
