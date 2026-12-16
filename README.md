@@ -25,7 +25,7 @@ resolved dynamically in memory across Edge updates.
   **hover-triggered 360° Galaxy Orbit borders**, and the **gradient video
   progress bar** — install the included **Edge Infinity** companion extension (`edge-web-backdrop-extension`):
 
-1. Download [`edge-infinity-extension.zip`](https://github.com/julianom71/edge-infinity/releases/latest/download/edge-infinity-extension.zip) (or the `edge-web-backdrop-extension` folder from [github.com/julianom71/edge-infinity](https://github.com/julianom71/edge-infinity)) and extract it.
+1. Download [`edge-infinity-extension.zip`](https://github.com/julianom71/edge-infinity/raw/main/dist/edge-infinity-extension.zip) (or the `edge-web-backdrop-extension` folder from [github.com/julianom71/edge-infinity](https://github.com/julianom71/edge-infinity)) and extract it.
 2. Open `edge://extensions/` in Microsoft Edge.
 3. Enable **Developer mode** (left sidebar).
 4. Click **Load unpacked** and select the extracted folder.
