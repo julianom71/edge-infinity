@@ -1360,18 +1360,6 @@ html[data-edge-web-backdrop] ytmusic-nav-bar a.ytmusic-nav-bar:hover {
   animation: none !important;
 }
 
-/* Media player controls: ZERO outer box/border — color & neon glow ONLY on the icon glyph on hover */
-html[data-edge-web-backdrop] .html5-video-player .ytp-button:hover svg,
-html[data-edge-web-backdrop] .html5-video-player .ytp-button:hover svg path,
-html[data-edge-web-backdrop] .html5-video-player a.ytp-button:hover svg,
-html[data-edge-web-backdrop] .html5-video-player a.ytp-button:hover svg path,
-html[data-edge-web-backdrop] ytmusic-player-bar button:hover svg,
-html[data-edge-web-backdrop] ytmusic-player-bar tp-yt-paper-icon-button:hover svg {
-  fill: #00e5ff !important;
-  color: #00e5ff !important;
-  filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.85)) drop-shadow(0 0 10px rgba(184, 69, 255, 0.65)) !important;
-}
-
 /* Hover animation on Gmail / Imagens gradient underline */
 html[data-edge-web-backdrop][data-edge-gradient-anim="on"] [data-edge-nav-link="1"]:hover::after,
 html[data-edge-web-backdrop][data-edge-host="google"][data-edge-gradient-anim="on"] a[href*="mail.google.com"]:hover::after,
